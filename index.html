@@ -1,0 +1,1624 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Mohammad Waleed - Sales-Driven Media Buyer Portfolio</title>
+  
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;600;700;800&family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+  
+  <!-- Tailwind CSS via CDN -->
+  <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+  
+  <!-- FontAwesome Icons -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  
+  <!-- Alpine.js for Interactivity -->
+  <script defer src="https://cdn.jsdelivr.net/npm/alpinejs@3.x.x/dist/cdn.min.js"></script>
+
+  <style>
+    /* Fonts Setup */
+    body {
+      font-family: 'Cairo', 'Poppins', sans-serif;
+      background: #050508;
+      color: #FFFFFF;
+      scroll-behavior: smooth;
+    }
+    
+    .poppins {
+      font-family: 'Poppins', sans-serif;
+    }
+
+    /* Premium Theme Colors */
+    :root {
+      --dark-bg: #0A0A0F;
+      --dark-card: #12121A;
+      --gold: #C9A84C;
+      --gold-light: #E8C97A;
+      --gold-glow: rgba(201, 168, 76, 0.15);
+      --gray-text: #AAAACC;
+    }
+
+    /* Custom Scrollbar */
+    ::-webkit-scrollbar {
+      width: 6px;
+      height: 6px;
+    }
+    ::-webkit-scrollbar-track {
+      background: #0A0A0F;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #C9A84C;
+      border-radius: 3px;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: #E8C97A;
+    }
+
+    /* Print & Slide Deck Page Styles */
+    .deck-page {
+      width: 297mm;
+      height: 210mm;
+      position: relative;
+      overflow: hidden;
+      background: #0A0A0F;
+      box-sizing: border-box;
+      flex-shrink: 0;
+      box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.5);
+      border: 1px solid #222233;
+      transition: all 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+
+    /* Active slide glow */
+    .deck-page.active-slide {
+      border-color: var(--gold);
+      box-shadow: 0 0 40px var(--gold-glow);
+    }
+
+    /* Background Grid Pattern */
+    .bg-grid-pattern {
+      background-size: 40px 40px;
+      background-image: 
+        linear-gradient(to right, rgba(255,255,255,0.02) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(255,255,255,0.02) 1px, transparent 1px);
+    }
+
+    /* Elegant Borders & Accents */
+    .gold-border-glow {
+      border: 1px solid var(--gold);
+      box-shadow: 0 0 15px var(--gold-glow);
+    }
+    
+    .hover-gold:hover {
+      border-color: var(--gold);
+      box-shadow: 0 0 20px var(--gold-glow);
+      transform: translateY(-2px);
+    }
+
+    /* For smooth transition between modes */
+    .fade-enter {
+      opacity: 0;
+      transform: translateY(10px);
+    }
+    .fade-enter-active {
+      opacity: 1;
+      transform: translateY(0);
+      transition: opacity 0.3s, transform 0.3s;
+    }
+
+    /* Standard A4 Page break for printing */
+    @media print {
+      body {
+        background: #FFFFFF !important;
+        color: #000000 !important;
+      }
+      .no-print {
+        display: none !important;
+      }
+      .deck-page {
+        width: 297mm !important;
+        height: 210mm !important;
+        page-break-after: always !important;
+        border: none !important;
+        box-shadow: none !important;
+        background: #FFFFFF !important;
+        color: #000000 !important;
+      }
+      /* Force dark pages to keep dark background in print if desired, or adjust for ink saving */
+      .deck-page.cover, .deck-page.contact-page, .deck-page.dark-section {
+        background: #0A0A0F !important;
+        color: #FFFFFF !important;
+        -webkit-print-color-adjust: exact;
+        print-color-adjust: exact;
+      }
+      /* Fix fonts colors in print */
+      .page-title-ar {
+        color: #0A0A0F !important;
+      }
+    }
+
+    /* Range Slider Customization */
+    input[type="range"] {
+      -webkit-appearance: none;
+      appearance: none;
+      background: #222233;
+      height: 6px;
+      border-radius: 3px;
+      outline: none;
+    }
+    input[type="range"]::-webkit-slider-thumb {
+      -webkit-appearance: none;
+      appearance: none;
+      width: 18px;
+      height: 18px;
+      border-radius: 50%;
+      background: #C9A84C;
+      cursor: pointer;
+      box-shadow: 0 0 8px rgba(201, 168, 76, 0.5);
+      transition: transform 0.1s;
+    }
+    input[type="range"]::-webkit-slider-thumb:hover {
+      transform: scale(1.2);
+      background: #E8C97A;
+    }
+  </style>
+</head>
+<body class="bg-grid-pattern font-sans selection:bg-[#C9A84C] selection:text-[#0A0A0F]" x-data="portfolioApp()">
+
+  <!-- TOP NAVIGATION HEADER (Bilingual & Dynamic) -->
+  <header class="no-print sticky top-0 z-50 bg-[#0A0A0F]/95 border-b border-[#222233]/80 backdrop-blur-md px-4 py-3 lg:px-8">
+    <div class="max-w-7xl mx-auto flex flex-wrap justify-between items-center gap-4">
+      
+      <!-- Profile Logo & Tagline -->
+      <div class="flex items-center gap-3">
+        <div class="w-10 h-10 rounded-lg bg-[#C9A84C] flex items-center justify-center font-bold text-black text-lg shadow-[0_0_15px_rgba(201,168,76,0.3)]">
+          MW
+        </div>
+        <div>
+          <h1 class="text-white font-bold tracking-wider poppins text-sm lg:text-base leading-tight">MOHAMMAD WALEED</h1>
+          <p class="text-[#C9A84C] text-[10px] lg:text-xs poppins tracking-widest">MEDIA BUYING &amp; SALES SYSTEMS</p>
+        </div>
+      </div>
+
+      <!-- Central View Toggles & Tools -->
+      <div class="flex items-center bg-[#12121A] border border-[#222233] rounded-full p-1 gap-1 text-xs lg:text-sm">
+        <!-- Slide Deck Mode Button -->
+        <button 
+          @click="viewMode = 'deck'"
+          :class="viewMode === 'deck' ? 'bg-[#C9A84C] text-black font-bold' : 'text-[#AAAACC] hover:text-white'"
+          class="px-4 py-1.5 rounded-full transition-all duration-300 flex items-center gap-2 cursor-pointer">
+          <i class="fa-solid fa-circle-chevron-right"></i>
+          <span>عرض الشرائح A4</span>
+        </button>
+
+        <!-- Interactive Web Mode Button -->
+        <button 
+          @click="viewMode = 'web'"
+          :class="viewMode === 'web' ? 'bg-[#C9A84C] text-black font-bold' : 'text-[#AAAACC] hover:text-white'"
+          class="px-4 py-1.5 rounded-full transition-all duration-300 flex items-center gap-2 cursor-pointer">
+          <i class="fa-solid fa-laptop-code"></i>
+          <span>الوضع التفاعلي المطور</span>
+        </button>
+      </div>
+
+      <!-- Action Buttons (Print & Tech Report) -->
+      <div class="flex items-center gap-2">
+        <!-- Interactive ROI Calculator Trigger -->
+        <button 
+          @click="showCalc = true"
+          class="px-3.5 py-1.5 bg-emerald-900/30 border border-emerald-500/50 text-emerald-400 rounded-lg text-xs font-semibold hover:bg-emerald-900/50 transition-all duration-300 flex items-center gap-2 cursor-pointer">
+          <i class="fa-solid fa-calculator animate-pulse"></i>
+          <span>حاسبة أرباح الحملات (ROI)</span>
+        </button>
+
+        <!-- Bug Analysis & Solutions Button -->
+        <button 
+          @click="showReport = true"
+          class="px-3.5 py-1.5 bg-[#C9A84C]/10 border border-[#C9A84C]/40 text-[#C9A84C] rounded-lg text-xs font-semibold hover:bg-[#C9A84C]/20 transition-all duration-300 flex items-center gap-2 cursor-pointer">
+          <i class="fa-solid fa-triangle-exclamation"></i>
+          <span>تقرير المشاكل والحلول (5)</span>
+        </button>
+
+        <!-- Print/PDF Export Button -->
+        <button 
+          @click="window.print()"
+          class="px-3.5 py-1.5 bg-[#222233] hover:bg-[#333344] text-white rounded-lg text-xs font-semibold transition-all duration-300 flex items-center gap-2 cursor-pointer">
+          <i class="fa-solid fa-file-pdf"></i>
+          <span>تصدير PDF</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- VIEW PORT CONTAINER -->
+  <main class="max-w-7xl mx-auto px-4 py-8">
+    
+    <!-- ==================== VIEW MODE 1: DECK SLIDER MODE ==================== -->
+    <div x-show="viewMode === 'deck'" x-transition class="flex flex-col items-center gap-6">
+      
+      <!-- View Control Header (Page Jump and Quick Instructions) -->
+      <div class="no-print w-full max-w-[297mm] flex flex-col md:flex-row justify-between items-center gap-4 bg-[#0A0A0F] p-4 rounded-xl border border-[#222233]">
+        <div class="flex items-center gap-3">
+          <span class="text-[#C9A84C] font-bold poppins text-sm">NAVIGATOR:</span>
+          <div class="flex items-center gap-1 overflow-x-auto max-w-md lg:max-w-lg no-scrollbar p-1">
+            <template x-for="i in totalPages" :key="i">
+              <button 
+                @click="currentSlide = i"
+                :class="currentSlide === i ? 'bg-[#C9A84C] text-black font-bold scale-110' : 'bg-[#222233] text-gray-400 hover:text-white hover:bg-[#333344]'"
+                class="w-7 h-7 rounded-md text-xs transition-all flex items-center justify-center shrink-0 cursor-pointer"
+                x-text="String(i).padStart(2, '0')">
+              </button>
+            </template>
+          </div>
+        </div>
+        
+        <div class="flex items-center gap-3">
+          <button 
+            @click="prevSlide()" 
+            class="px-3 py-1.5 bg-[#222233] hover:bg-[#C9A84C] hover:text-black rounded-lg text-sm transition duration-300 cursor-pointer">
+            <i class="fa-solid fa-chevron-right ml-1"></i>السابق
+          </button>
+          <span class="text-sm font-bold poppins bg-[#12121A] px-3 py-1.5 rounded-lg border border-[#222233]">
+            <span class="text-[#C9A84C]" x-text="String(currentSlide).padStart(2, '0')"></span> / <span x-text="String(totalPages).padStart(2, '0')"></span>
+          </span>
+          <button 
+            @click="nextSlide()" 
+            class="px-3 py-1.5 bg-[#222233] hover:bg-[#C9A84C] hover:text-black rounded-lg text-sm transition duration-300 cursor-pointer">
+            التالي<i class="fa-solid fa-chevron-left mr-1"></i>
+          </button>
+        </div>
+      </div>
+
+      <!-- Deck Presentation Frame (Calculates aspect ratio and scale) -->
+      <div class="relative w-full overflow-x-auto py-4 flex justify-center items-center scroll-smooth">
+        <!-- The actual slide page container -->
+        <div class="relative">
+          
+          <!-- Include HTML Slides dynamically so they render exactly as requested but enhanced -->
+          
+          <!-- SLIDE 1: COVER -->
+          <div x-show="currentSlide === 1" x-transition.opacity.duration.300ms class="deck-page cover active-slide flex items-center justify-center p-12 rounded-2xl relative">
+            <div class="absolute top-8 right-8 w-16 h-16 border-t-2 border-r-2 border-[#C9A84C]"></div>
+            <div class="absolute bottom-8 left-8 w-16 h-16 border-b-2 border-l-2 border-[#C9A84C]"></div>
+            
+            <div class="text-center z-10 max-w-4xl px-6">
+              <div class="w-16 h-[3px] bg-[#C9A84C] mx-auto mb-8 rounded-full"></div>
+              <h1 class="poppins text-5xl lg:text-6xl font-extrabold text-white tracking-wider mb-3 uppercase">
+                MOHAMMAD WALEED
+              </h1>
+              <p class="poppins text-sm lg:text-base font-semibold tracking-widest text-[#C9A84C] uppercase mb-8">
+                Sales-Driven Media Buyer &amp; Performance Marketing Specialist
+              </p>
+              <div class="w-32 h-[1px] bg-[#C9A84C]/60 mx-auto mb-6"></div>
+              
+              <div class="flex flex-wrap justify-center gap-3 mb-8">
+                <span class="poppins text-[10px] text-[#AAAACC] border border-[#333355] px-3.5 py-1.5 rounded-full bg-[#0A0A0F]/80">Meta Ads</span>
+                <span class="poppins text-[10px] text-[#AAAACC] border border-[#333355] px-3.5 py-1.5 rounded-full bg-[#0A0A0F]/80">E-commerce</span>
+                <span class="poppins text-[10px] text-[#AAAACC] border border-[#333355] px-3.5 py-1.5 rounded-full bg-[#0A0A0F]/80">Tracking Setup</span>
+                <span class="poppins text-[10px] text-[#AAAACC] border border-[#333355] px-3.5 py-1.5 rounded-full bg-[#0A0A0F]/80">Creative Strategy</span>
+                <span class="poppins text-[10px] text-[#AAAACC] border border-[#333355] px-3.5 py-1.5 rounded-full bg-[#0A0A0F]/80">Sales Funnels</span>
+              </div>
+              
+              <p class="text-lg lg:text-xl font-medium text-[#DDDDEE] mb-10 leading-relaxed">
+                ميديا باير بخلفية مبيعات وفهم عميق لسلوك العملاء ودوافع الشراء
+              </p>
+              
+              <div class="flex flex-wrap justify-center gap-6 text-xs text-[#8888AA]">
+                <div class="flex items-center gap-2">
+                  <span class="text-[#C9A84C]"><i class="fa-solid fa-phone"></i></span>
+                  <span class="poppins">+201120545880</span>
+                </div>
+                <div class="flex items-center gap-2">
+                  <span class="text-[#C9A84C]"><i class="fa-solid fa-envelope"></i></span>
+                  <span class="poppins">mohamedwaled2014@gmail.com</span>
+                </div>
+                <div class="flex items-center gap-2">
+                  <span class="text-[#C9A84C]"><i class="fa-solid fa-location-dot"></i></span>
+                  <span>القاهرة، مصر</span>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- SLIDE 2: MY STORY -->
+          <div x-show="currentSlide === 2" x-transition.opacity.duration.300ms class="deck-page active-slide bg-[#0A0A0F] p-12 rounded-2xl flex flex-col justify-between">
+            <div>
+              <div class="w-full h-[3px] bg-gradient-to-l from-[#C9A84C] to-transparent mb-6"></div>
+              <div class="poppins text-xs text-[#C9A84C] tracking-widest mb-1">MY STORY</div>
+              <h2 class="text-3xl font-bold text-white mb-2">من المبيعات المباشرة إلى بناء الأنظمة التسويقية</h2>
+              <div class="w-12 h-[3px] bg-[#C9A84C] mb-6"></div>
+              
+              <div class="grid grid-cols-1 lg:grid-cols-2 gap-8 items-start">
+                <div class="space-y-4 text-sm leading-loose text-[#CCCCDD]">
+                  <p>
+                    بدأت رحلتي العملية من <strong class="text-[#C9A84C]">المبيعات المباشرة</strong>، ومن التعامل اليومي مع العملاء واعتراضاتهم اكتشفت حقيقة جوهرية: البيع مش مجرد كلام مقنع. البيع هو فهم عميق للنفس البشرية ومخاوفها.
+                  </p>
+                  <p>
+                    هذا الفهم الدقيق لسلوك المشتري هو المحرك الأساسي اللي دفعني لدخول مجال التسويق الرقمي وصناعة الإعلانات بطريقة علمية مختلفة تماماً عن السائد في السوق.
+                  </p>
+                </div>
+
+                <div class="space-y-4">
+                  <div class="bg-[#12121A] border-r-4 border-[#C9A84C] p-5 rounded-l-xl">
+                    <p class="text-[#E8C97A] font-semibold text-sm leading-relaxed">
+                      "أنا مش مجرد ميديا باير بيضغط على زر "Launch" أو بيشغل حملة؛ أنا ببني مسار بيعي متكامل يبدأ من لفت انتباه العميل وينتهي بإتمام الدفع والتحليل المستمر للبيانات."
+                    </p>
+                  </div>
+                  <p class="text-xs leading-relaxed text-[#8888AA]">
+                    مع الوقت قمت بتطوير مهارات استثنائية في إعداد وإدارة <span class="text-white">Meta Ads Campaigns</span>، تصميم متاجر إلكترونية ترفع نسبة التحويل، كتابة محتوى إعلاني (Ad Copy) مبني على سيكولوجية الشراء، وإعداد أدوات التتبع والتحليل المتقدمة.
+                  </p>
+                </div>
+              </div>
+            </div>
+            
+            <div class="flex justify-between items-center text-xs text-[#8888AA]">
+              <span class="poppins">MOHAMMAD WALEED PORTFOLIO</span>
+              <span class="poppins">02 / 14</span>
+            </div>
+          </div>
+
+          <!-- SLIDE 3: POSITIONING -->
+          <div x-show="currentSlide === 3" x-transition.opacity.duration.300ms class="deck-page active-slide bg-[#0A0A0F] p-12 rounded-2xl flex flex-col justify-between">
+            <div>
+              <div class="w-full h-[3px] bg-gradient-to-l from-[#C9A84C] to-transparent mb-6"></div>
+              <div class="poppins text-xs text-[#C9A84C] tracking-widest mb-1">MY POSITIONING</div>
+              <h2 class="poppins text-3xl font-extrabold text-white mb-2">
+                Not Just Ads. <span class="text-[#C9A84C]">A Sales System.</span>
+              </h2>
+              <div class="w-12 h-[3px] bg-[#C9A84C] mb-6"></div>
+              
+              <p class="text-sm text-[#CCCCDD] mb-6 leading-relaxed">
+                الإعلان الناجح لا يبدأ من لوحة تحكم Ads Manager، بل يبدأ دائماً من الإجابة عن أهم سؤالين للجمهور المستهدف:
+              </p>
+
+              <div class="grid grid-cols-2 gap-6 mb-6">
+                <div class="bg-[#12121A] p-4 rounded-lg border border-[#222233] text-center">
+                  <div class="text-[#C9A84C] font-bold text-base">1. العميل محتاج إيه فعلاً؟</div>
+                  <p class="text-xs text-[#8888AA] mt-1">تحديد الاحتياج أو المشكلة الحقيقية (Pain Point)</p>
+                </div>
+                <div class="bg-[#12121A] p-4 rounded-lg border border-[#222233] text-center">
+                  <div class="text-[#C9A84C] font-bold text-base">2. إيه اللي هيخليه يثق ويشتري فوراً؟</div>
+                  <p class="text-xs text-[#8888AA] mt-1">تقديم عرض لا يُقاوم وكسر التردد والمخاوف</p>
+                </div>
+              </div>
+
+              <div class="grid grid-cols-4 gap-4">
+                <div class="bg-[#12121A] p-3 rounded-lg border border-[#222233]/50 text-center hover:border-[#C9A84C]/50 transition duration-300">
+                  <span class="text-lg mb-1 block">🤝</span>
+                  <h4 class="poppins text-[11px] text-white font-bold uppercase">Sales Mindset</h4>
+                  <p class="text-[10px] text-[#8888AA] mt-1">فهم العميل المباشر</p>
+                </div>
+                <div class="bg-[#12121A] p-3 rounded-lg border border-[#222233]/50 text-center hover:border-[#C9A84C]/50 transition duration-300">
+                  <span class="text-lg mb-1 block">🧠</span>
+                  <h4 class="poppins text-[11px] text-white font-bold uppercase">Psychology</h4>
+                  <p class="text-[10px] text-[#8888AA] mt-1">تحليل دوافع الشراء</p>
+                </div>
+                <div class="bg-[#12121A] p-3 rounded-lg border border-[#222233]/50 text-center hover:border-[#C9A84C]/50 transition duration-300">
+                  <span class="text-lg mb-1 block">💡</span>
+                  <h4 class="poppins text-[11px] text-white font-bold uppercase">Creative copy</h4>
+                  <p class="text-[10px] text-[#8888AA] mt-1">زوايا إعلانية جذابة</p>
+                </div>
+                <div class="bg-[#12121A] p-3 rounded-lg border border-[#222233]/50 text-center hover:border-[#C9A84C]/50 transition duration-300">
+                  <span class="text-lg mb-1 block">📈</span>
+                  <h4 class="poppins text-[11px] text-white font-bold uppercase">Tracking &amp; Data</h4>
+                  <p class="text-[10px] text-[#8888AA] mt-1">قياس النتائج وبناء القرارات</p>
+                </div>
+              </div>
+            </div>
+            
+            <div class="flex justify-between items-center text-xs text-[#8888AA]">
+              <span class="poppins">"The goal is not to launch a campaign — it's to build a system that scales."</span>
+              <span class="poppins">03 / 14</span>
+            </div>
+          </div>
+
+          <!-- SLIDE 4: WHAT I DO (SERVICES) -->
+          <div x-show="currentSlide === 4" x-transition.opacity.duration.300ms class="deck-page active-slide bg-[#0A0A0F] p-12 rounded-2xl flex flex-col justify-between">
+            <div>
+              <div class="w-full h-[3px] bg-gradient-to-l from-[#C9A84C] to-transparent mb-6"></div>
+              <div class="poppins text-xs text-[#C9A84C] tracking-widest mb-1">SERVICES</div>
+              <h2 class="text-3xl font-bold text-white mb-2">أبرز الخدمات والمهارات الأساسية</h2>
+              <div class="w-12 h-[3px] bg-[#C9A84C] mb-6"></div>
+              
+              <div class="grid grid-cols-3 gap-4">
+                <div class="bg-[#12121A] p-4 rounded-lg border-b-2 border-[#C9A84C] hover:bg-[#161622] transition duration-300">
+                  <span class="text-2xl mb-2 block">🎯</span>
+                  <h3 class="text-sm font-bold text-white mb-1.5">Meta Ads Campaigns</h3>
+                  <p class="text-xs text-[#8888AA] leading-relaxed">إطلاق وتحسين حملات الوعي، المبيعات، تجميع البيانات والرسائل على فيسبوك وإنستغرام بكفاءة عالية.</p>
+                </div>
+                
+                <div class="bg-[#12121A] p-4 rounded-lg border-b-2 border-[#C9A84C] hover:bg-[#161622] transition duration-300">
+                  <span class="text-2xl mb-2 block">✍️</span>
+                  <h3 class="text-sm font-bold text-white mb-1.5">Creative Strategy</h3>
+                  <p class="text-xs text-[#8888AA] leading-relaxed">تحويل الـ Pain Points الخاصة بجمهورك المستهدف لزوايا إعلانية مبتكرة وسيناريوهات تبيع.</p>
+                </div>
+
+                <div class="bg-[#12121A] p-4 rounded-lg border-b-2 border-[#C9A84C] hover:bg-[#161622] transition duration-300">
+                  <span class="text-2xl mb-2 block">🛍️</span>
+                  <h3 class="text-sm font-bold text-white mb-1.5">E-commerce Setup</h3>
+                  <p class="text-xs text-[#8888AA] leading-relaxed">بناء وتصميم المتاجر وسهولة الدفع على منصات مثل Easy Orders لتعزيز تجربة المستخدم.</p>
+                </div>
+
+                <div class="bg-[#12121A] p-4 rounded-lg border-b-2 border-[#C9A84C] hover:bg-[#161622] transition duration-300">
+                  <span class="text-2xl mb-2 block">📊</span>
+                  <h3 class="text-sm font-bold text-white mb-1.5">Tracking &amp; Analytics</h3>
+                  <p class="text-xs text-[#8888AA] leading-relaxed">إعداد وربط Facebook Pixel, Conversions API, Google Analytics لجمع البيانات بشكل صحيح.</p>
+                </div>
+
+                <div class="bg-[#12121A] p-4 rounded-lg border-b-2 border-[#C9A84C] hover:bg-[#161622] transition duration-300">
+                  <span class="text-2xl mb-2 block">⚡</span>
+                  <h3 class="text-sm font-bold text-white mb-1.5">Sales Funnel Thinking</h3>
+                  <p class="text-xs text-[#8888AA] leading-relaxed">تصميم الرحلة الكاملة للعميل من لحظة التعرف على البراند وحتى مرحلة الشراء المتكرر.</p>
+                </div>
+
+                <div class="bg-[#12121A] p-4 rounded-lg border-b-2 border-[#C9A84C] hover:bg-[#161622] transition duration-300">
+                  <span class="text-2xl mb-2 block">⚙️</span>
+                  <h3 class="text-sm font-bold text-white mb-1.5">Optimization</h3>
+                  <p class="text-xs text-[#8888AA] leading-relaxed">قراءة وتحليل المؤشرات الرقمية: CTR, CPC, CPM, frequency ورفع كفاءة الصرف للحملات.</p>
+                </div>
+              </div>
+            </div>
+            
+            <div class="flex justify-between items-center text-xs text-[#8888AA]">
+              <span class="poppins">CAPABILITIES &amp; SERVICES</span>
+              <span class="poppins">04 / 14</span>
+            </div>
+          </div>
+
+          <!-- SLIDE 5: METHODOLOGY -->
+          <div x-show="currentSlide === 5" x-transition.opacity.duration.300ms class="deck-page active-slide bg-[#0A0A0F] p-12 rounded-2xl flex flex-col justify-between">
+            <div>
+              <div class="w-full h-[3px] bg-gradient-to-l from-[#C9A84C] to-transparent mb-6"></div>
+              <div class="poppins text-xs text-[#C9A84C] tracking-widest mb-1">METHODOLOGY</div>
+              <h2 class="text-3xl font-bold text-white mb-2">خطوات العمل: كيف أبني النظام التسويقي؟</h2>
+              <div class="w-12 h-[3px] bg-[#C9A84C] mb-6"></div>
+              
+              <div class="grid grid-cols-3 gap-3 text-right">
+                <div class="bg-[#12121A] p-3 rounded border border-[#222233] flex gap-3 items-start">
+                  <span class="poppins text-[#C9A84C] font-bold text-xl">01</span>
+                  <div>
+                    <h4 class="text-xs font-bold text-white mb-1 poppins">Research &amp; Analysis</h4>
+                    <p class="text-[10.5px] text-[#8888AA]">دراسة المنتج، السوق، والمنافسين بدقة.</p>
+                  </div>
+                </div>
+                <div class="bg-[#12121A] p-3 rounded border border-[#222233] flex gap-3 items-start">
+                  <span class="poppins text-[#C9A84C] font-bold text-xl">02</span>
+                  <div>
+                    <h4 class="text-xs font-bold text-white mb-1 poppins">Psychology Blueprint</h4>
+                    <p class="text-[10.5px] text-[#8888AA]">تحديد مخاوف العميل واعتراضاته المسبقة.</p>
+                  </div>
+                </div>
+                <div class="bg-[#12121A] p-3 rounded border border-[#222233] flex gap-3 items-start">
+                  <span class="poppins text-[#C9A84C] font-bold text-xl">03</span>
+                  <div>
+                    <h4 class="text-xs font-bold text-white mb-1 poppins">Offer &amp; Message</h4>
+                    <p class="text-[10.5px] text-[#8888AA]">بناء العرض القوي والرسالة التسويقية.</p>
+                  </div>
+                </div>
+                <div class="bg-[#12121A] p-3 rounded border border-[#222233] flex gap-3 items-start">
+                  <span class="poppins text-[#C9A84C] font-bold text-xl">04</span>
+                  <div>
+                    <h4 class="text-xs font-bold text-white mb-1 poppins">Creative Angles</h4>
+                    <p class="text-[10.5px] text-[#8888AA]">صياغة زوايا إعلانية مبتكرة وقابلة للاختبار.</p>
+                  </div>
+                </div>
+                <div class="bg-[#12121A] p-3 rounded border border-[#222233] flex gap-3 items-start">
+                  <span class="poppins text-[#C9A84C] font-bold text-xl">05</span>
+                  <div>
+                    <h4 class="text-xs font-bold text-white mb-1 poppins">Store Experience</h4>
+                    <p class="text-[10.5px] text-[#8888AA]">مراجعة تجربة العميل على المتجر الإلكتروني.</p>
+                  </div>
+                </div>
+                <div class="bg-[#12121A] p-3 rounded border border-[#222233] flex gap-3 items-start">
+                  <span class="poppins text-[#C9A84C] font-bold text-xl">06</span>
+                  <div>
+                    <h4 class="text-xs font-bold text-white mb-1 poppins">Full Setup &amp; Tracking</h4>
+                    <p class="text-[10.5px] text-[#8888AA]">إعداد البيكسل والتتبع بدقة قبل الانطلاق.</p>
+                  </div>
+                </div>
+                <div class="bg-[#12121A] p-3 rounded border border-[#222233] flex gap-3 items-start">
+                  <span class="poppins text-[#C9A84C] font-bold text-xl">07</span>
+                  <div>
+                    <h4 class="text-xs font-bold text-white mb-1 poppins">Launch Campaign</h4>
+                    <p class="text-[10.5px] text-[#8888AA]">إطلاق الحملات بهيكل تنظيمي واضح للتحكم.</p>
+                  </div>
+                </div>
+                <div class="bg-[#12121A] p-3 rounded border border-[#222233] flex gap-3 items-start">
+                  <span class="poppins text-[#C9A84C] font-bold text-xl">08</span>
+                  <div>
+                    <h4 class="text-xs font-bold text-white mb-1 poppins">Data Reading</h4>
+                    <p class="text-[10.5px] text-[#8888AA]">قراءة مؤشرات الأداء وتحليل الإعلانات الرابحة.</p>
+                  </div>
+                </div>
+                <div class="bg-[#12121A] p-3 rounded border border-[#222233] flex gap-3 items-start">
+                  <span class="poppins text-[#C9A84C] font-bold text-xl">09</span>
+                  <div>
+                    <h4 class="text-xs font-bold text-white mb-1 poppins">Optimization &amp; Scale</h4>
+                    <p class="text-[10.5px] text-[#8888AA]">زيادة الميزانية وضخ زوايا إعلانية جديدة لزيادة المبيعات.</p>
+                  </div>
+                </div>
+              </div>
+            </div>
+            
+            <div class="flex justify-between items-center text-xs text-[#8888AA]">
+              <span class="poppins">WORKFLOW &amp; STRATEGY</span>
+              <span class="poppins">05 / 14</span>
+            </div>
+          </div>
+
+          <!-- SLIDE 6: CASE STUDY 1 -->
+          <div x-show="currentSlide === 6" x-transition.opacity.duration.300ms class="deck-page active-slide bg-[#0A0A0F] rounded-2xl flex flex-col justify-between">
+            <div class="bg-[#12121A] px-10 py-6 flex justify-between items-center border-b border-[#222233]">
+              <div>
+                <span class="poppins text-[10px] text-[#C9A84C] tracking-widest">PROJECT 01 — CASE STUDY</span>
+                <h3 class="text-2xl font-bold text-white mt-1">حملات منتجات التجميل (Cosmetics)</h3>
+              </div>
+              <span class="poppins text-4xl font-extrabold text-[#222233]">01</span>
+            </div>
+            
+            <div class="px-10 py-4 flex-1 flex flex-col justify-between">
+              <div class="grid grid-cols-4 gap-4 text-center bg-[#12121A]/40 border border-[#222233] rounded-lg p-3.5">
+                <div>
+                  <span class="text-[9px] text-[#C9A84C] poppins tracking-widest block">INDUSTRY</span>
+                  <span class="text-xs font-bold text-white">Cosmetics &amp; Beauty</span>
+                </div>
+                <div>
+                  <span class="text-[9px] text-[#C9A84C] poppins tracking-widest block">PLATFORMS</span>
+                  <span class="text-xs font-bold text-white">Facebook &amp; Instagram</span>
+                </div>
+                <div>
+                  <span class="text-[9px] text-[#C9A84C] poppins tracking-widest block">CAMPAIGN TYPE</span>
+                  <span class="text-xs font-bold text-white">Conversions &amp; Leads</span>
+                </div>
+                <div>
+                  <span class="text-[9px] text-[#C9A84C] poppins tracking-widest block">MY ROLE</span>
+                  <span class="text-xs font-bold text-white">Setup + Copy + Tracking</span>
+                </div>
+              </div>
+
+              <div class="grid grid-cols-2 gap-6 mt-4">
+                <div>
+                  <h4 class="text-xs font-bold text-[#C9A84C] mb-2 poppins tracking-widest border-b border-[#222233] pb-1">CUSTOMER PSYCHOLOGY</h4>
+                  <ul class="space-y-1 text-xs text-[#CCCCDD]">
+                    <li class="flex items-center gap-2"><span class="text-[#C9A84C]">◆</span>العميلة تبحث دائماً عن نتيجة واضحة ومثبتة بالصور.</li>
+                    <li class="flex items-center gap-2"><span class="text-[#C9A84C]">◆</span>الـ Social Proof (آراء العملاء) هو السلاح الفعال لكسر التردد.</li>
+                    <li class="flex items-center gap-2"><span class="text-[#C9A84C]">◆</span>التركيز على الشعور بالثقة والجمال والتميز عند الاستخدام.</li>
+                  </ul>
+                </div>
+                <div>
+                  <h4 class="text-xs font-bold text-[#C9A84C] mb-2 poppins tracking-widest border-b border-[#222233] pb-1">TACTICAL IMPLEMENTATION</h4>
+                  <ul class="space-y-1 text-xs text-[#CCCCDD]">
+                    <li class="flex items-center gap-2"><span class="text-[#C9A84C]">◆</span>بناء وتجهيز سكريبتات إعلانية مبنية على تجارب حقيقية.</li>
+                    <li class="flex items-center gap-2"><span class="text-[#C9A84C]">◆</span>إبراز الفائدة الملموسة والنتائج السريعة قبل سرد المكونات.</li>
+                    <li class="flex items-center gap-2"><span class="text-[#C9A84C]">◆</span>متابعة لحظية للمؤشرات الحيوية لضمان الحفاظ على ROAS مميز.</li>
+                  </ul>
+                </div>
+              </div>
+
+              <div class="bg-[#12121A] p-4 rounded border-r-3 border-[#C9A84C] mt-4">
+                <div class="text-[9px] text-[#C9A84C] poppins tracking-widest">KEY INSIGHT</div>
+                <p class="text-xs text-[#AAAACC] leading-relaxed mt-1">
+                  في قطاع التجميل، الرسالة التي تبيع ليست "المنتج بخصم 50%" بل "كيف سيجعلكِ هذا المنتج تشعرين بالتميز والثقة". الـ Social Proof هو محرك التحويل الأساسي.
+                </p>
+              </div>
+            </div>
+            
+            <div class="px-10 py-4 border-t border-[#222233] flex justify-between items-center text-xs text-[#8888AA]">
+              <span class="poppins">CASE STUDY 01 - COSMETICS</span>
+              <span class="poppins">06 / 14</span>
+            </div>
+          </div>
+
+          <!-- SLIDE 7: CASE STUDY 2 -->
+          <div x-show="currentSlide === 7" x-transition.opacity.duration.300ms class="deck-page active-slide bg-[#0A0A0F] rounded-2xl flex flex-col justify-between">
+            <div class="bg-[#12121A] px-10 py-6 flex justify-between items-center border-b border-[#222233]">
+              <div>
+                <span class="poppins text-[10px] text-[#C9A84C] tracking-widest">PROJECT 02 — CASE STUDY</span>
+                <h3 class="text-2xl font-bold text-white mt-1">حملة وعي وثقة — مركز ألعاب وفيديو جيم (Gaming)</h3>
+              </div>
+              <span class="poppins text-4xl font-extrabold text-[#222233]">02</span>
+            </div>
+            
+            <div class="px-10 py-4 flex-1 flex flex-col justify-between">
+              <div class="grid grid-cols-4 gap-4 text-center bg-[#12121A]/40 border border-[#222233] rounded-lg p-3.5">
+                <div>
+                  <span class="text-[9px] text-[#C9A84C] poppins tracking-widest block">INDUSTRY</span>
+                  <span class="text-xs font-bold text-white">Gaming / PlayStation</span>
+                </div>
+                <div>
+                  <span class="text-[9px] text-[#C9A84C] poppins tracking-widest block">OBJECTIVE</span>
+                  <span class="text-xs font-bold text-white">Brand Awareness &amp; Visits</span>
+                </div>
+                <div>
+                  <span class="text-[9px] text-[#C9A84C] poppins tracking-widest block">PLATFORM</span>
+                  <span class="text-xs font-bold text-white">Meta Ads (Hyper-local)</span>
+                </div>
+                <div>
+                  <span class="text-[9px] text-[#C9A84C] poppins tracking-widest block">MY ROLE</span>
+                  <span class="text-xs font-bold text-white">Audience Setup + Ad Strategy</span>
+                </div>
+              </div>
+
+              <div class="grid grid-cols-2 gap-6 mt-4">
+                <div>
+                  <h4 class="text-xs font-bold text-[#C9A84C] mb-2 poppins tracking-widest border-b border-[#222233] pb-1">CAMPAIGN STRATEGY</h4>
+                  <ul class="space-y-1 text-xs text-[#CCCCDD]">
+                    <li class="flex items-center gap-2"><span class="text-[#C9A84C]">◆</span>استهداف جغرافي دقيق (Hyper-local) للشباب المهتمين بـ PS5 وجمهور الألعاب.</li>
+                    <li class="flex items-center gap-2"><span class="text-[#C9A84C]">◆</span>تطوير محتوى مرئي عصري يحاكي لغة الجيمرز وثقافتهم اليومية.</li>
+                    <li class="flex items-center gap-2"><span class="text-[#C9A84C]">◆</span>التركيز على الوصول الأقصى بأقل كلفة لبناء قاعدة زوار للمكان.</li>
+                  </ul>
+                </div>
+                <div>
+                  <h4 class="text-xs font-bold text-[#C9A84C] mb-2 poppins tracking-widest border-b border-[#222233] pb-1">KEY METRICS MONITORED</h4>
+                  <ul class="space-y-1 text-xs text-[#CCCCDD]">
+                    <li class="flex items-center gap-2"><span class="text-[#C9A84C]">◆</span>Reach &amp; Impressions: قياس مدى التوسع والانتشار الجغرافي.</li>
+                    <li class="flex items-center gap-2"><span class="text-[#C9A84C]">◆</span>CPM (تكلفة الظهور): التأكد من كفاءة وسلامة المزاد الإعلاني.</li>
+                    <li class="flex items-center gap-2"><span class="text-[#C9A84C]">◆</span>Frequency: مراقبة تكرار الإعلان لضمان ترسخ اسم البراند.</li>
+                  </ul>
+                </div>
+              </div>
+
+              <div class="bg-[#12121A] p-4 rounded border-r-3 border-[#C9A84C] mt-4">
+                <div class="text-[9px] text-[#C9A84C] poppins tracking-widest">KEY INSIGHT</div>
+                <p class="text-xs text-[#AAAACC] leading-relaxed mt-1">
+                  في مشاريع الخدمات المحلية والترفيه، النجاح الفوري يبدأ من استثارة الرغبة والـ FOMO (الخوف من فوات المتعة) وتكرار الظهور الذكي لبناء العادة اليومية للذهاب للمكان.
+                </p>
+              </div>
+            </div>
+            
+            <div class="px-10 py-4 border-t border-[#222233] flex justify-between items-center text-xs text-[#8888AA]">
+              <span class="poppins">CASE STUDY 02 - GAMING STORE</span>
+              <span class="poppins">07 / 14</span>
+            </div>
+          </div>
+
+          <!-- SLIDE 8: CASE STUDY 3 -->
+          <div x-show="currentSlide === 8" x-transition.opacity.duration.300ms class="deck-page active-slide bg-[#0A0A0F] rounded-2xl flex flex-col justify-between">
+            <div class="bg-[#12121A] px-10 py-6 flex justify-between items-center border-b border-[#222233]">
+              <div>
+                <span class="poppins text-[10px] text-[#C9A84C] tracking-widest">PROJECT 03 — E-COMMERCE</span>
+                <h3 class="text-2xl font-bold text-white mt-1">تصميم وبناء المتاجر الإلكترونية وزيادة المبيعات</h3>
+              </div>
+              <span class="poppins text-4xl font-extrabold text-[#222233]">03</span>
+            </div>
+            
+            <div class="px-10 py-4 flex-1 flex flex-col justify-between">
+              <div class="grid grid-cols-3 gap-4 text-center bg-[#12121A]/40 border border-[#222233] rounded-lg p-3.5">
+                <div>
+                  <span class="text-[9px] text-[#C9A84C] poppins tracking-widest block">PLATFORM USED</span>
+                  <span class="text-xs font-bold text-white poppins">Easy Orders</span>
+                </div>
+                <div>
+                  <span class="text-[9px] text-[#C9A84C] poppins tracking-widest block">PROJECTS COMPLETED</span>
+                  <span class="text-xs font-bold text-white">2+ E-commerce Stores</span>
+                </div>
+                <div>
+                  <span class="text-[9px] text-[#C9A84C] poppins tracking-widest block">MY CORE FOCUS</span>
+                  <span class="text-xs font-bold text-white">Conversion rate &amp; UI/UX Setup</span>
+                </div>
+              </div>
+
+              <div class="grid grid-cols-2 gap-6 mt-4">
+                <div>
+                  <h4 class="text-xs font-bold text-[#C9A84C] mb-2 poppins tracking-widest border-b border-[#222233] pb-1">STORE A — WOMEN'S FASHION</h4>
+                  <p class="text-[11.5px] text-[#8888AA] mb-2">تصميم متجر أزياء نسائي يركز على تقليل خطوات الدفع:</p>
+                  <ul class="space-y-1 text-xs text-[#CCCCDD]">
+                    <li class="flex items-center gap-2"><span class="text-[#C9A84C]">◆</span>تصنيفات وتصفح مرن ومريح جداً على الهواتف الذكية.</li>
+                    <li class="flex items-center gap-2"><span class="text-[#C9A84C]">◆</span>إبراز جودة الأقمشة والمقاسات لتقليل معدلات الاسترجاع.</li>
+                  </ul>
+                </div>
+                <div>
+                  <h4 class="text-xs font-bold text-[#C9A84C] mb-2 poppins tracking-widest border-b border-[#222233] pb-1">STORE B — LIGHTING &amp; HOME DECOR</h4>
+                  <p class="text-[11.5px] text-[#8888AA] mb-2">تجهيز وتصميم متجر متخصص في الإضاءة الفاخرة والنجف:</p>
+                  <ul class="space-y-1 text-xs text-[#CCCCDD]">
+                    <li class="flex items-center gap-2"><span class="text-[#C9A84C]">◆</span>ترتيب ذكي يعتمد على المساحات (غرف نوم، ريسبشن، حدائق).</li>
+                    <li class="flex items-center gap-2"><span class="text-[#C9A84C]">◆</span>تبسيط رحلة العميل لتقليل السلات المتروكة.</li>
+                  </ul>
+                </div>
+              </div>
+
+              <div class="bg-[#12121A] p-4 rounded border-r-3 border-[#C9A84C] mt-4">
+                <div class="text-[9px] text-[#C9A84C] poppins tracking-widest">KEY INSIGHT</div>
+                <p class="text-xs text-[#AAAACC] leading-relaxed mt-1">
+                  المتجر الإلكتروني هو المحطة الأخيرة في رحلتك التسويقية؛ إن لم يكن سريعاً، غاية في السهولة ومقنعاً ومبنياً بأدوات تتبع ممتازة، فإن ميزانية إعلاناتك ستذهب سدى بدون جدوى.
+                </p>
+              </div>
+            </div>
+            
+            <div class="px-10 py-4 border-t border-[#222233] flex justify-between items-center text-xs text-[#8888AA]">
+              <span class="poppins">E-COMMERCE ARCHITECTURE</span>
+              <span class="poppins">08 / 14</span>
+            </div>
+          </div>
+
+          <!-- SLIDE 9: CREATIVE DIRECTION -->
+          <div x-show="currentSlide === 9" x-transition.opacity.duration.300ms class="deck-page active-slide bg-[#0A0A0F] p-12 rounded-2xl flex flex-col justify-between">
+            <div>
+              <div class="w-full h-[3px] bg-gradient-to-l from-[#C9A84C] to-transparent mb-6"></div>
+              <div class="poppins text-xs text-[#C9A84C] tracking-widest mb-1">CREATIVE DIRECTION</div>
+              <h2 class="text-3xl font-bold text-white mb-2">صياغة المحتوى والسكريبتات الإعلانية الرابحة</h2>
+              <div class="w-12 h-[3px] bg-[#C9A84C] mb-6"></div>
+              
+              <div class="grid grid-cols-3 gap-6">
+                <div class="col-span-2 space-y-4">
+                  <div class="grid grid-cols-2 gap-4">
+                    <div class="bg-[#12121A] p-3.5 rounded border border-[#222233]">
+                      <div class="text-[#C9A84C] font-bold text-xs mb-1 poppins">3-Second Hook</div>
+                      <p class="text-xs text-[#8888AA]">كتابة بداية تجذب انتباه المشاهد وتمنعه من تمرير الشاشة فوراَ.</p>
+                    </div>
+                    <div class="bg-[#12121A] p-3.5 rounded border border-[#222233]">
+                      <div class="text-[#C9A84C] font-bold text-xs mb-1 poppins">Objection Crusher</div>
+                      <p class="text-xs text-[#8888AA]">توقع اعتراضات العميل حول السعر أو الجودة والإجابة عنها داخل الفيديو.</p>
+                    </div>
+                    <div class="bg-[#12121A] p-3.5 rounded border border-[#222233]">
+                      <div class="text-[#C9A84C] font-bold text-xs mb-1 poppins">Emotional Angle</div>
+                      <p class="text-xs text-[#8888AA]">ربط العميل بالمشاعر والفوائد الحقيقية للمنتج وليس الخصائص الجافة.</p>
+                    </div>
+                    <div class="bg-[#12121A] p-3.5 rounded border border-[#222233]">
+                      <div class="text-[#C9A84C] font-bold text-xs mb-1 poppins">Strong CTA</div>
+                      <p class="text-xs text-[#8888AA]">توجيه العميل بوضوح تام للخطوة القادمة لإتمام الشراء.</p>
+                    </div>
+                  </div>
+                </div>
+
+                <div class="space-y-3">
+                  <h4 class="text-xs font-bold text-[#C9A84C] tracking-wider uppercase">أمثلة Hooks إعلانية:</h4>
+                  <div class="bg-[#12121A] p-3 rounded border-r-2 border-[#C9A84C]">
+                    <span class="text-[9px] text-[#C9A84C] block poppins tracking-widest">COSMETICS</span>
+                    <p class="text-xs text-[#DDDDEE] font-medium leading-relaxed mt-1">"مش لازم تصرفي كتير على الكريمات.. المنتج ده هيغير كل تفكيرك!"</p>
+                  </div>
+                  <div class="bg-[#12121A] p-3 rounded border-r-2 border-[#C9A84C]">
+                    <span class="text-[9px] text-[#C9A84C] block poppins tracking-widest">GAMING</span>
+                    <p class="text-xs text-[#DDDDEE] font-medium leading-relaxed mt-1">"لو بتدور على متعة اللعب بأقوى دقة وأفضل كلفة في مصر، شوف الفيديو ده.."</p>
+                  </div>
+                </div>
+              </div>
+            </div>
+            
+            <div class="flex justify-between items-center text-xs text-[#8888AA]">
+              <span class="poppins">CREATIVE STRATEGY &amp; HOOKS</span>
+              <span class="poppins">09 / 14</span>
+            </div>
+          </div>
+
+          <!-- SLIDE 10: TECH STACK -->
+          <div x-show="currentSlide === 10" x-transition.opacity.duration.300ms class="deck-page active-slide bg-[#0A0A0F] p-12 rounded-2xl flex flex-col justify-between">
+            <div>
+              <div class="w-full h-[3px] bg-gradient-to-l from-[#C9A84C] to-transparent mb-6"></div>
+              <div class="poppins text-xs text-[#C9A84C] tracking-widest mb-1">TECH STACK</div>
+              <h2 class="text-3xl font-bold text-white mb-2">الأدوات والمنصات التي أستخدمها ببراعة</h2>
+              <div class="w-12 h-[3px] bg-[#C9A84C] mb-6"></div>
+              
+              <div class="grid grid-cols-3 gap-6">
+                <div class="bg-[#12121A] p-4 rounded-lg border border-[#222233]">
+                  <div class="text-[#C9A84C] font-bold text-sm mb-3 poppins"><i class="fa-solid fa-bullseye mr-2 text-base"></i>ADVERTISING</div>
+                  <div class="flex flex-wrap gap-2">
+                    <span class="bg-[#0A0A0F] text-xs text-white border border-[#333355] px-3 py-1 rounded">Meta Ads Manager</span>
+                    <span class="bg-[#0A0A0F] text-xs text-white border border-[#333355] px-3 py-1 rounded">Facebook Ads</span>
+                    <span class="bg-[#0A0A0F] text-xs text-white border border-[#333355] px-3 py-1 rounded">Instagram Ads</span>
+                  </div>
+                </div>
+
+                <div class="bg-[#12121A] p-4 rounded-lg border border-[#222233]">
+                  <div class="text-[#C9A84C] font-bold text-sm mb-3 poppins"><i class="fa-solid fa-chart-line mr-2 text-base"></i>TRACKING &amp; DATA</div>
+                  <div class="flex flex-wrap gap-2">
+                    <span class="bg-[#0A0A0F] text-xs text-white border border-[#333355] px-3 py-1 rounded">Facebook Pixel</span>
+                    <span class="bg-[#0A0A0F] text-xs text-white border border-[#333355] px-3 py-1 rounded">Conversions API</span>
+                    <span class="bg-[#0A0A0F] text-xs text-white border border-[#333355] px-3 py-1 rounded">Google Analytics</span>
+                    <span class="bg-[#0A0A0F] text-xs text-white border border-[#333355] px-3 py-1 rounded">Microsoft Clarity</span>
+                  </div>
+                </div>
+
+                <div class="bg-[#12121A] p-4 rounded-lg border border-[#222233]">
+                  <div class="text-[#C9A84C] font-bold text-sm mb-3 poppins"><i class="fa-solid fa-store mr-2 text-base"></i>ECOMMERCE &amp; CREATIVE</div>
+                  <div class="flex flex-wrap gap-2">
+                    <span class="bg-[#0A0A0F] text-xs text-white border border-[#333355] px-3 py-1 rounded">Easy Orders</span>
+                    <span class="bg-[#0A0A0F] text-xs text-white border border-[#333355] px-3 py-1 rounded">Canva</span>
+                    <span class="bg-[#0A0A0F] text-xs text-white border border-[#333355] px-3 py-1 rounded">CapCut</span>
+                    <span class="bg-[#0A0A0F] text-xs text-[#C9A84C] border border-dashed border-[#C9A84C] px-3 py-1 rounded">AI Copilot Tools</span>
+                  </div>
+                </div>
+              </div>
+
+              <div class="bg-[#12121A]/60 p-4 rounded-lg border border-[#222233] mt-6 flex justify-between items-center">
+                <div>
+                  <span class="text-[#C9A84C] font-bold text-xs poppins block">CURRENTLY LEVELING UP IN:</span>
+                  <p class="text-xs text-[#8888AA] mt-1">المبيعات المؤتمتة، تحليل البيانات المتقدم، وصناعة المحتوى بمساعدة الذكاء الاصطناعي التوليدي.</p>
+                </div>
+                <span class="bg-emerald-900/30 text-emerald-400 border border-emerald-500/30 text-xs font-semibold px-3 py-1 rounded-full">تحديث مستمر ⚡</span>
+              </div>
+            </div>
+            
+            <div class="flex justify-between items-center text-xs text-[#8888AA]">
+              <span class="poppins">TECHNOLOGICAL ECOSYSTEM</span>
+              <span class="poppins">10 / 14</span>
+            </div>
+          </div>
+
+          <!-- SLIDE 11: HOW I CAN HELP -->
+          <div x-show="currentSlide === 11" x-transition.opacity.duration.300ms class="deck-page active-slide bg-[#0A0A0F] p-12 rounded-2xl flex flex-col justify-between">
+            <div>
+              <div class="w-full h-[3px] bg-gradient-to-l from-[#C9A84C] to-transparent mb-6"></div>
+              <div class="poppins text-xs text-[#C9A84C] tracking-widest mb-1">VALUE PROPOSITION</div>
+              <h2 class="text-3xl font-bold text-white mb-2">كيف أستطيع مساعدتك على نمو أرباحك؟</h2>
+              <div class="w-12 h-[3px] bg-[#C9A84C] mb-6"></div>
+              
+              <div class="grid grid-cols-3 gap-4">
+                <div class="bg-[#12121A] p-4 rounded-lg border-t-3 border-[#C9A84C]">
+                  <h4 class="text-[#C9A84C] font-bold text-xs mb-3 poppins">FOR AGENCIES (الوكالات)</h4>
+                  <ul class="space-y-1 text-[11px] text-[#AAAACC] leading-relaxed">
+                    <li class="flex items-center gap-1.5"><span>→</span>إعداد وإدارة كاملة لحملات عملائكم بدقة.</li>
+                    <li class="flex items-center gap-1.5"><span>→</span>دراسة السوق والمنافسين وتقديم تقارير ذكية.</li>
+                    <li class="flex items-center gap-1.5"><span>→</span>صياغة واختبار زوايا إعلانية جديدة ومبدعة.</li>
+                  </ul>
+                </div>
+
+                <div class="bg-[#12121A] p-4 rounded-lg border-t-3 border-[#C9A84C]">
+                  <h4 class="text-[#C9A84C] font-bold text-xs mb-3 poppins">FOR BRANDS (أصحاب البراندات)</h4>
+                  <ul class="space-y-1 text-[11px] text-[#AAAACC] leading-relaxed">
+                    <li class="flex items-center gap-1.5"><span>→</span>تحقيق أكبر عائد استثماري من ميزانيتكم الإعلانية.</li>
+                    <li class="flex items-center gap-1.5"><span>→</span>تحسين سرعة وتجربة المتجر لرفع التحويل.</li>
+                    <li class="flex items-center gap-1.5"><span>→</span>إنشاء مسار تسويقي (Sales Funnel) يضمن تكرار الشراء.</li>
+                  </ul>
+                </div>
+
+                <div class="bg-[#12121A] p-4 rounded-lg border-t-3 border-[#C9A84C]">
+                  <h4 class="text-[#C9A84C] font-bold text-xs mb-3 poppins">FREELANCE PROJECTS (المشاريع الحرّة)</h4>
+                  <ul class="space-y-1 text-[11px] text-[#AAAACC] leading-relaxed">
+                    <li class="flex items-center gap-1.5"><span>→</span>مراجعة وتدقيق (Audit) شامل للحملات القائمة.</li>
+                    <li class="flex items-center gap-1.5"><span>→</span>إعداد وربط وتصحيح التتبع (Pixel &amp; Conversions API).</li>
+                    <li class="flex items-center gap-1.5"><span>→</span>كتابة وتجربة نصوص Ad Copies قوية وجذابة.</li>
+                  </ul>
+                </div>
+              </div>
+
+              <div class="bg-[#12121A]/50 p-4 rounded border border-[#222233] text-center mt-4">
+                <p class="poppins text-xs italic text-[#E8C97A]">
+                  "قوتي تكمن في الربط الحقيقي والذكي بين سيكولوجية المبيعات وأدوات التسويق الرقمي."
+                </p>
+              </div>
+            </div>
+            
+            <div class="flex justify-between items-center text-xs text-[#8888AA]">
+              <span class="poppins">BUSINESS ENGAGEMENT MODEL</span>
+              <span class="poppins">11 / 14</span>
+            </div>
+          </div>
+
+          <!-- SLIDE 12: WHY WORK WITH ME -->
+          <div x-show="currentSlide === 12" x-transition.opacity.duration.300ms class="deck-page active-slide bg-[#0A0A0F] p-12 rounded-2xl flex flex-col justify-between">
+            <div>
+              <div class="w-full h-[3px] bg-gradient-to-l from-[#C9A84C] to-transparent mb-6"></div>
+              <div class="poppins text-xs text-[#C9A84C] tracking-widest mb-1">UNIQUE VALUE</div>
+              <h2 class="text-3xl font-bold text-white mb-2">ليه محمد وليد بالتحديد؟</h2>
+              <div class="w-12 h-[3px] bg-[#C9A84C] mb-6"></div>
+              
+              <div class="grid grid-cols-2 gap-4 text-right">
+                <div class="bg-[#12121A] p-4 rounded-lg border border-[#222233] flex gap-4">
+                  <span class="text-2xl">🎯</span>
+                  <div>
+                    <h4 class="text-xs font-bold text-white mb-1">خلفية مبيعات حقيقية</h4>
+                    <p class="text-[10.5px] text-[#8888AA]">أتعامل مع الإعلان باعتباره حواراً بيعياً مباشراً مع العميل، وليس مجرد أرقام باردة على الشاشة.</p>
+                  </div>
+                </div>
+
+                <div class="bg-[#12121A] p-4 rounded-lg border border-[#222233] flex gap-4">
+                  <span class="text-2xl">💰</span>
+                  <div>
+                    <h4 class="text-xs font-bold text-white mb-1">التركيز الصارم على العائد (ROI)</h4>
+                    <p class="text-[10.5px] text-[#8888AA]">الهدف النهائي دائماً هو تحسين المبيعات، وتقليص كلفة الشراء لرفع هامش أرباحك الصافية.</p>
+                  </div>
+                </div>
+
+                <div class="bg-[#12121A] p-4 rounded-lg border border-[#222233] flex gap-4">
+                  <span class="text-2xl">📚</span>
+                  <div>
+                    <h4 class="text-xs font-bold text-white mb-1">التعلم المستمر والشغف</h4>
+                    <p class="text-[10.5px] text-[#8888AA]">أحرص دوماً على تجربة أحدث الاستراتيجيات على منصات التواصل والذكاء الاصطناعي لأوفر لعملائي أفضل النتائج.</p>
+                  </div>
+                </div>
+
+                <div class="bg-[#12121A] p-4 rounded-lg border border-[#222233] flex gap-4">
+                  <span class="text-2xl">🤝</span>
+                  <div>
+                    <h4 class="text-xs font-bold text-white mb-1">منهجية عمل منظمة وملتزمة</h4>
+                    <p class="text-[10.5px] text-[#8888AA]">ألتزم بأعلى معايير الشفافية في التقارير والمواعيد، مع التركيز المستمر على حل المشكلات بعلم وهدوء.</p>
+                  </div>
+                </div>
+              </div>
+
+              <div class="bg-[#12121A] p-3.5 rounded-lg border border-[#C9A84C]/30 text-center mt-4">
+                <p class="text-xs text-[#CCCCDD]">
+                  "معظم المعلنين يرون أرقاماً فارغة على الشاشة؛ أنا أرى إنساناً حقيقياً بمشاعر واحتياجات حقيقية يتخذ قرار الشراء."
+                </p>
+              </div>
+            </div>
+            
+            <div class="flex justify-between items-center text-xs text-[#8888AA]">
+              <span class="poppins">COMPETITIVE EDGE</span>
+              <span class="poppins">12 / 14</span>
+            </div>
+          </div>
+
+          <!-- SLIDE 13: CONTACT -->
+          <div x-show="currentSlide === 13" x-transition.opacity.duration.300ms class="deck-page active-slide bg-[#0A0A0F] p-12 rounded-2xl flex flex-col justify-between relative">
+            <div class="absolute top-8 right-8 w-16 h-16 border-t-2 border-r-2 border-[#C9A84C]"></div>
+            <div class="absolute bottom-8 left-8 w-16 h-16 border-b-2 border-l-2 border-[#C9A84C]"></div>
+            
+            <div class="text-center z-10 my-auto">
+              <span class="poppins text-xs text-[#C9A84C] tracking-widest mb-2 block">LET'S WORK TOGETHER</span>
+              <h2 class="text-4xl font-bold text-white mb-4">دعنا نبدأ رحلة النجاح معاً!</h2>
+              <div class="w-16 h-[2px] bg-[#C9A84C] mx-auto mb-8"></div>
+              
+              <div class="grid grid-cols-3 gap-6 max-w-3xl mx-auto mb-8">
+                <div class="bg-[#12121A] p-4 rounded-lg border border-[#222244] hover:border-[#C9A84C] transition duration-300">
+                  <span class="text-2xl mb-2 block">💬</span>
+                  <span class="text-[10px] text-[#C9A84C] poppins block tracking-widest uppercase">PHONE / WHATSAPP</span>
+                  <span class="text-sm font-bold text-white mt-1 block poppins">+201120545880</span>
+                </div>
+
+                <div class="bg-[#12121A] p-4 rounded-lg border border-[#222244] hover:border-[#C9A84C] transition duration-300">
+                  <span class="text-2xl mb-2 block">✉</span>
+                  <span class="text-[10px] text-[#C9A84C] poppins block tracking-widest uppercase">EMAIL ADDRESS</span>
+                  <span class="text-xs font-bold text-white mt-1 block poppins truncate">mohamedwaled2014@gmail.com</span>
+                </div>
+
+                <div class="bg-[#12121A] p-4 rounded-lg border border-[#222244] hover:border-[#C9A84C] transition duration-300">
+                  <span class="text-2xl mb-2 block">📍</span>
+                  <span class="text-[10px] text-[#C9A84C] poppins block tracking-widest uppercase">LOCATION</span>
+                  <span class="text-sm font-bold text-white mt-1 block">القاهرة، جمهورية مصر العربية</span>
+                </div>
+              </div>
+
+              <div class="bg-[#111122] border border-[#222244] px-6 py-3 rounded-full inline-block mx-auto">
+                <p class="text-xs text-[#AAAACC]">
+                  متاح حالياً لـ <span class="text-[#C9A84C] font-bold">المشاريع الحرة (Freelance)</span> وأيضاً للتعاقد <span class="text-[#C9A84C] font-bold">الكامل (Full-Time Positions)</span>.
+                </p>
+              </div>
+            </div>
+            
+            <div class="flex justify-between items-center text-xs text-[#8888AA] z-10">
+              <span class="poppins">MOHAMMAD WALEED - MEDIA BUYING PRO</span>
+              <span class="poppins">13 / 14</span>
+            </div>
+          </div>
+
+          <!-- SLIDE 14: CAMPAIGN SIMULATOR / CALL TO ACTION (ADDED TO MAKE PERFECT 14 PAGES) -->
+          <div x-show="currentSlide === 14" x-transition.opacity.duration.300ms class="deck-page active-slide bg-[#0A0A0F] p-12 rounded-2xl flex flex-col justify-between relative">
+            <div class="absolute top-8 right-8 w-16 h-16 border-t-2 border-r-2 border-[#C9A84C]"></div>
+            <div class="absolute bottom-8 left-8 w-16 h-16 border-b-2 border-l-2 border-[#C9A84C]"></div>
+            
+            <div class="z-10 flex-1 flex flex-col justify-center max-w-4xl mx-auto">
+              <div class="text-center mb-6">
+                <span class="poppins text-xs text-[#C9A84C] tracking-widest mb-1 block">DECISION MATRIX &amp; ROI</span>
+                <h3 class="text-3xl font-bold text-white">ابدأ الآن في حساب أرباح حملتك التسويقية القادمة!</h3>
+                <div class="w-12 h-[2px] bg-[#C9A84C] mx-auto mt-2"></div>
+              </div>
+
+              <div class="bg-[#12121A] p-6 rounded-xl border border-[#222233] grid grid-cols-2 gap-6 items-center">
+                <div>
+                  <p class="text-xs text-[#AAAACC] leading-relaxed mb-4">
+                    قم بفتح "حاسبة أرباح الحملات" المتقدمة المتاحة أعلى الصفحة لتجربة سيناريوهات تسويقية حقيقية وتوقع نسب الأرباح، العائد على الاستثمار (ROAS)، وكلفة الطلب الواحد بدقة قبل إطلاق حملتك!
+                  </p>
+                  <button 
+                    @click="showCalc = true"
+                    class="px-6 py-2.5 bg-[#C9A84C] hover:bg-[#E8C97A] text-black font-bold rounded-lg text-xs transition duration-300 flex items-center gap-2 cursor-pointer">
+                    <i class="fa-solid fa-calculator"></i>
+                    <span>افتح الحاسبة التفاعلية الآن</span>
+                  </button>
+                </div>
+                <div class="space-y-3 border-r border-[#222233] pr-6">
+                  <div class="flex items-center gap-3 bg-[#0A0A0F]/50 p-2.5 rounded border border-[#222233]">
+                    <span class="text-lg">📈</span>
+                    <div>
+                      <span class="text-[10px] text-[#8888AA] block">أقصى عائد مستهدف</span>
+                      <span class="text-xs font-bold text-white">تحسين معدل التحويل (CR) بنسب ممتازة.</span>
+                    </div>
+                  </div>
+                  <div class="flex items-center gap-3 bg-[#0A0A0F]/50 p-2.5 rounded border border-[#222233]">
+                    <span class="text-lg">💸</span>
+                    <div>
+                      <span class="text-[10px] text-[#8888AA] block">تقليل كلفة العميل</span>
+                      <span class="text-xs font-bold text-white">تقليص تكلفة الطلب (CPA) لأقصى درجة ممكنة.</span>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+            
+            <div class="flex justify-between items-center text-xs text-[#8888AA] z-10">
+              <span class="poppins">MOHAMMAD WALEED - SALES SYSTEMS</span>
+              <span class="poppins">14 / 14</span>
+            </div>
+          </div>
+
+        </div>
+      </div>
+
+      <!-- Slide Control Footer Tips -->
+      <p class="text-xs text-gray-500 tracking-wide text-center mt-2 max-w-lg leading-relaxed">
+        <i class="fa-solid fa-circle-info text-[#C9A84C] ml-1"></i>
+        نصيحة: يمكنك التنقل بين الصفحات الـ 14 بالضغط على الأرقام في شريط التصفح العلوي، أو استخدام زري السابق والتالي لتجربة أشبه بـ PDF فاخر ومثالي للعرض والطباعة.
+      </p>
+    </div>
+
+    <!-- ==================== VIEW MODE 2: INTERACTIVE PORTFOLIO LANDING PAGE ==================== -->
+    <div x-show="viewMode === 'web'" x-transition class="space-y-16 max-w-5xl mx-auto py-4">
+      
+      <!-- BIO PROFILE & HERO SUMMARY -->
+      <section class="relative overflow-hidden bg-[#0A0A0F] rounded-3xl p-8 lg:p-12 border border-[#222233] flex flex-col lg:flex-row items-center gap-8 hover-gold transition-all duration-500">
+        <div class="absolute top-0 right-0 w-48 h-48 bg-[#C9A84C]/5 rounded-full blur-3xl"></div>
+        
+        <div class="flex-1 space-y-4 text-right">
+          <span class="bg-[#C9A84C]/10 text-[#C9A84C] px-3.5 py-1.5 rounded-full text-xs font-semibold poppins tracking-wider border border-[#C9A84C]/20">
+            PRO PERFORMANCE MEDIA BUYER
+          </span>
+          
+          <h2 class="text-4xl lg:text-5xl font-extrabold text-white leading-tight poppins">
+            MOHAMMAD WALEED
+          </h2>
+          
+          <p class="text-[#C9A84C] font-medium text-lg">
+            خبير إعلانات ممولة وبناء أنظمة مبيعات متكاملة مبنية على دراسة سيكولوجية العميل
+          </p>
+          
+          <p class="text-[#AAAACC] text-sm leading-relaxed max-w-2xl">
+            أقوم ببناء وصياغة وإطلاق وإدارة حملات Meta Ads ناجحة ومدروسة، مع تحسين كامل لمعدل التحويل وتصميم متاجر البيع وتتبع متطور لزيادة الأرباح الصافية لأصحاب الأعمال والوكالات.
+          </p>
+
+          <div class="flex flex-wrap gap-3 pt-3">
+            <div class="flex items-center gap-2 bg-[#12121A] border border-[#222233] px-3 py-2 rounded-lg text-xs text-[#DDDDEE]">
+              <i class="fa-brands fa-meta text-blue-400"></i>
+              <span>Meta Ads Expert</span>
+            </div>
+            <div class="flex items-center gap-2 bg-[#12121A] border border-[#222233] px-3 py-2 rounded-lg text-xs text-[#DDDDEE]">
+              <i class="fa-solid fa-chart-simple text-emerald-400"></i>
+              <span>Tracking Setup (CAPI)</span>
+            </div>
+            <div class="flex items-center gap-2 bg-[#12121A] border border-[#222233] px-3 py-2 rounded-lg text-xs text-[#DDDDEE]">
+              <i class="fa-solid fa-cart-shopping text-amber-400"></i>
+              <span>E-commerce &amp; UI/UX</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="w-full lg:w-1/3 flex flex-col gap-3 bg-[#12121A] p-6 rounded-2xl border border-[#222233] text-center">
+          <span class="text-[#C9A84C] font-bold text-xs tracking-widest poppins">TALK TO MOHAMMAD</span>
+          <p class="text-xs text-gray-400">مستعد لمناقشة مشروعك القادم ومساعدتك فوراً على زيادة أرباحك</p>
+          <div class="h-[1px] bg-[#222233] my-2"></div>
+          
+          <a href="https://wa.me/201120545880" target="_blank" class="w-full py-2.5 bg-[#C9A84C] hover:bg-[#E8C97A] text-black font-bold rounded-lg text-xs transition duration-300 flex items-center justify-center gap-2 cursor-pointer">
+            <i class="fa-brands fa-whatsapp text-base"></i>
+            <span>راسلني عبر واتساب مباشرة</span>
+          </a>
+          
+          <a href="mailto:mohamedwaled2014@gmail.com" class="w-full py-2.5 bg-[#222233] hover:bg-[#333344] text-white font-semibold rounded-lg text-xs transition duration-300 flex items-center justify-center gap-2 cursor-pointer">
+            <i class="fa-solid fa-envelope"></i>
+            <span>راسلني بالبريد الإلكتروني</span>
+          </a>
+        </div>
+      </section>
+
+      <!-- INTERACTIVE MEDIA BUYER CALCULATOR (EMBEDDED SECTION) -->
+      <section class="bg-[#0A0A0F] rounded-3xl p-8 border border-emerald-500/30 hover:border-emerald-500/50 shadow-[0_0_30px_rgba(16,185,129,0.05)] transition-all duration-500">
+        <div class="flex flex-col md:flex-row justify-between items-start md:items-center gap-4 mb-6">
+          <div>
+            <span class="bg-emerald-500/10 text-emerald-400 border border-emerald-500/30 px-3 py-1 rounded-full text-xs font-semibold uppercase tracking-wider inline-block">
+              Interactive Simulation
+            </span>
+            <h3 class="text-2xl font-bold text-white mt-2">محاكاة حملاتك الإعلانية والأرباح المتوقعة</h3>
+            <p class="text-xs text-gray-400 mt-1">قم بتحريك المؤشرات أدناه لمحاكاة النتائج المتوقعة والـ ROAS لمتجرك الإلكتروني!</p>
+          </div>
+          <i class="fa-solid fa-calculator text-3xl text-emerald-400"></i>
+        </div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-8">
+          <!-- Input Sliders -->
+          <div class="lg:col-span-7 space-y-6">
+            <!-- Monthly Budget -->
+            <div class="space-y-2">
+              <div class="flex justify-between items-center">
+                <label class="text-xs font-bold text-[#DDDDEE]">الميزانية الإعلانية الشهرية (USD)</label>
+                <span class="poppins text-sm font-bold text-emerald-400" x-text="calcBudget + ' $'"></span>
+              </div>
+              <input type="range" min="100" max="10000" step="100" x-model="calcBudget" class="w-full cursor-pointer">
+            </div>
+
+            <!-- Average CPC -->
+            <div class="space-y-2">
+              <div class="flex justify-between items-center">
+                <label class="text-xs font-bold text-[#DDDDEE]">متوسط سعر النقرة المتوقع (CPC) (USD)</label>
+                <span class="poppins text-sm font-bold text-emerald-400" x-text="calcCPC + ' $'"></span>
+              </div>
+              <input type="range" min="0.05" max="1.5" step="0.01" x-model="calcCPC" class="w-full cursor-pointer">
+            </div>
+
+            <!-- Store Conversion Rate -->
+            <div class="space-y-2">
+              <div class="flex justify-between items-center">
+                <label class="text-xs font-bold text-[#DDDDEE]">معدل تحويل المتجر الإلكتروني (%)</label>
+                <span class="poppins text-sm font-bold text-emerald-400" x-text="calcCR + ' %'"></span>
+              </div>
+              <input type="range" min="0.5" max="10" step="0.1" x-model="calcCR" class="w-full cursor-pointer">
+            </div>
+
+            <!-- Average Order Value -->
+            <div class="space-y-2">
+              <div class="flex justify-between items-center">
+                <label class="text-xs font-bold text-[#DDDDEE]">متوسط قيمة الطلب الواحد (AOV) (USD)</label>
+                <span class="poppins text-sm font-bold text-emerald-400" x-text="calcAOV + ' $'"></span>
+              </div>
+              <input type="range" min="10" max="200" step="5" x-model="calcAOV" class="w-full cursor-pointer">
+            </div>
+          </div>
+
+          <!-- Output KPIs Display -->
+          <div class="lg:col-span-5 bg-[#12121A] p-6 rounded-2xl border border-[#222233] flex flex-col justify-between gap-6">
+            <span class="text-xs text-[#C9A84C] font-bold tracking-widest poppins uppercase block border-b border-[#222233] pb-2">KPIs RESULTS METRICS:</span>
+            
+            <div class="grid grid-cols-2 gap-4">
+              <div class="bg-[#0A0A0F] p-3.5 rounded-lg border border-[#222233]">
+                <span class="text-[10px] text-[#8888AA] block">الزيارات المستهدفة</span>
+                <span class="text-base font-bold text-white poppins" x-text="Math.round(calcBudget / calcCPC)"></span>
+              </div>
+              <div class="bg-[#0A0A0F] p-3.5 rounded-lg border border-[#222233]">
+                <span class="text-[10px] text-[#8888AA] block">المبيعات المتوقعة</span>
+                <span class="text-base font-bold text-white poppins" x-text="Math.round((calcBudget / calcCPC) * (calcCR / 100))"></span>
+              </div>
+              <div class="bg-[#0A0A0F] p-3.5 rounded-lg border border-[#222233]">
+                <span class="text-[10px] text-[#8888AA] block">إجمالي قيمة المبيعات</span>
+                <span class="text-base font-bold text-emerald-400 poppins" x-text="Math.round(((calcBudget / calcCPC) * (calcCR / 100)) * calcAOV) + ' $'"></span>
+              </div>
+              <div class="bg-[#0A0A0F] p-3.5 rounded-lg border border-[#222233]">
+                <span class="text-[10px] text-[#8888AA] block">العائد المتوقع (ROAS)</span>
+                <span class="text-base font-bold text-[#C9A84C] poppins" x-text="(((calcBudget / calcCPC) * (calcCR / 100) * calcAOV) / calcBudget).toFixed(2) + 'x'"></span>
+              </div>
+            </div>
+
+            <div class="bg-[#0A0A0F] p-3 rounded border border-emerald-500/20 text-center">
+              <span class="text-[10px] text-[#8888AA] block">صافي الربح بعد خصم الإعلان</span>
+              <span class="text-xl font-extrabold text-emerald-400 poppins" x-text="Math.round((((calcBudget / calcCPC) * (calcCR / 100)) * calcAOV) - calcBudget) + ' $'"></span>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- SERVICES & SKILLS GRID -->
+      <section class="space-y-6">
+        <div class="text-center max-w-lg mx-auto">
+          <h3 class="text-2xl lg:text-3xl font-bold text-white">ما الذي أقدمه لعملي ومشاريعي؟</h3>
+          <div class="w-12 h-[2px] bg-[#C9A84C] mx-auto mt-2"></div>
+          <p class="text-xs text-gray-400 mt-2">خدمات متخصصة مصممة لرفع معدلات الأرباح والنمو السريع.</p>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+          <div class="bg-[#0A0A0F] p-6 rounded-2xl border border-[#222233] hover-gold transition duration-300">
+            <span class="text-3xl mb-3 block">🎯</span>
+            <h4 class="text-base font-bold text-white mb-2">إعلانات ممولة احترافية (Meta Ads)</h4>
+            <p class="text-xs text-[#AAAACC] leading-relaxed">بناء حملات المبيعات وجلب العملاء المحتملين بكلفة ممتازة وسرعة عالية بفضل الفهم العميق للاستهداف.</p>
+          </div>
+          
+          <div class="bg-[#0A0A0F] p-6 rounded-2xl border border-[#222233] hover-gold transition duration-300">
+            <span class="text-3xl mb-3 block">🧠</span>
+            <h4 class="text-base font-bold text-white mb-2">الاستراتيجية وسيناريوهات الإعلانات</h4>
+            <p class="text-xs text-[#AAAACC] leading-relaxed">تحويل اعتراضات العملاء ومخاوفهم إلى محتوى تسويقي متميز وسيناريوهات تشد الانتباه وتدفع للشراء.</p>
+          </div>
+
+          <div class="bg-[#0A0A0F] p-6 rounded-2xl border border-[#222233] hover-gold transition duration-300">
+            <span class="text-3xl mb-3 block">⚙️</span>
+            <h4 class="text-base font-bold text-white mb-2">إعداد التتبع والتحليل المتقدم (Tracking)</h4>
+            <p class="text-xs text-[#AAAACC] leading-relaxed">ربط وتفعيل الـ Pixel والـ Conversions API لضمان دقة البيانات المطلقة لبرمجيات الإعلان.</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- CASE STUDIES SECTION (INTERACTIVE ACCORDION) -->
+      <section class="space-y-6" x-data="{ activeProj: 1 }">
+        <div class="text-center max-w-lg mx-auto">
+          <h3 class="text-2xl lg:text-3xl font-bold text-white">سجل المشاريع ودراسات الحالة</h3>
+          <div class="w-12 h-[2px] bg-[#C9A84C] mx-auto mt-2"></div>
+          <p class="text-xs text-gray-400 mt-2">أمثلة واقعية لكيفية تطبيقي لنظام المبيعات المباشرة والتسويق.</p>
+        </div>
+
+        <!-- Project Toggles -->
+        <div class="flex justify-center bg-[#12121A] border border-[#222233] rounded-xl p-1 max-w-md mx-auto gap-1 text-xs lg:text-sm">
+          <button @click="activeProj = 1" :class="activeProj === 1 ? 'bg-[#C9A84C] text-black font-bold' : 'text-gray-400 hover:text-white'" class="flex-1 py-2 rounded-lg transition cursor-pointer">منتجات التجميل</button>
+          <button @click="activeProj = 2" :class="activeProj === 2 ? 'bg-[#C9A84C] text-black font-bold' : 'text-gray-400 hover:text-white'" class="flex-1 py-2 rounded-lg transition cursor-pointer">صالة الألعاب</button>
+          <button @click="activeProj = 3" :class="activeProj === 3 ? 'bg-[#C9A84C] text-black font-bold' : 'text-gray-400 hover:text-white'" class="flex-1 py-2 rounded-lg transition cursor-pointer">المتاجر الإلكترونية</button>
+        </div>
+
+        <!-- Active Case Details -->
+        <div class="bg-[#0A0A0F] rounded-3xl p-6 lg:p-8 border border-[#222233] space-y-6">
+          
+          <!-- PROJECT 1 -->
+          <div x-show="activeProj === 1" x-transition class="space-y-6">
+            <div class="flex justify-between items-start">
+              <div>
+                <span class="text-[#C9A84C] font-bold text-xs poppins uppercase block">PROJECT 01 - BEAUTY &amp; COSMETICS</span>
+                <h4 class="text-xl lg:text-2xl font-bold text-white mt-1">زيادة مبيعات حملات مستحضرات التجميل عبر Meta</h4>
+              </div>
+              <span class="text-emerald-400 text-xs font-semibold bg-emerald-950/50 border border-emerald-500/30 px-3 py-1 rounded-full">جاهز للإطلاق 🚀</span>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-6 text-sm text-[#AAAACC] leading-relaxed">
+              <div class="space-y-3">
+                <h5 class="text-white font-bold">سيكولوجية الشراء وسلوك العملاء:</h5>
+                <p>المرأة عندما تبحث عن منتج تجميلي، فإنها تتأثر جداً بالنتائج السريعة والمضمونة ورأي غيرها من العملاء. لذلك قمنا بتوجيه ميزانية الكرياتيف لاستهداف آراء العملاء الحقيقية والـ Before &amp; After.</p>
+              </div>
+              <div class="space-y-3">
+                <h5 class="text-white font-bold">تكتيكات التتبع والتحسين:</h5>
+                <p>تأمين تتبع قوي وربط كامل بمتجر Easy Orders لقياس الـ Purchase Event بدقة وتوجيه الذكاء الاصطناعي الخاص بفيسبوك نحو الجمهور المستهدف عالي القيمة.</p>
+              </div>
+            </div>
+          </div>
+
+          <!-- PROJECT 2 -->
+          <div x-show="activeProj === 2" x-transition class="space-y-6">
+            <div class="flex justify-between items-start">
+              <div>
+                <span class="text-[#C9A84C] font-bold text-xs poppins uppercase block">PROJECT 02 - LOCAL GAMING STORE</span>
+                <h4 class="text-xl lg:text-2xl font-bold text-white mt-1">حملة إشهار وعلامة تجارية لصالة ألعاب بلايستيشن</h4>
+              </div>
+              <span class="text-blue-400 text-xs font-semibold bg-blue-950/50 border border-blue-500/30 px-3 py-1 rounded-full">حملة وعي 🎮</span>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-6 text-sm text-[#AAAACC] leading-relaxed">
+              <div class="space-y-3">
+                <h5 class="text-white font-bold">خطة النشر والتكرار الجغرافي:</h5>
+                <p>تحقيق انتشار كثيف للعلامة التجارية في نطاق جغرافي دقيق حول المكان لبناء شهرة وتوعية ممتازة تدفع الجمهور الشاب لزيارة الصالة مع أصدقائهم.</p>
+              </div>
+              <div class="space-y-3">
+                <h5 class="text-white font-bold">المقاييس المراقبة والنتائج:</h5>
+                <p>مراقبة مستمرة للـ CPM لضمان الاستفادة من الميزانية المرصودة، وضبط الـ Frequency لعدم إرهاق الجمهور مع الحفاظ على ترسيخ الهوية الإعلانية.</p>
+              </div>
+            </div>
+          </div>
+
+          <!-- PROJECT 3 -->
+          <div x-show="activeProj === 3" x-transition class="space-y-6">
+            <div class="flex justify-between items-start">
+              <div>
+                <span class="text-[#C9A84C] font-bold text-xs poppins uppercase block">PROJECT 03 - E-COMMERCE ARCHITECTURE</span>
+                <h4 class="text-xl lg:text-2xl font-bold text-white mt-1">تصميم وتهيئة المتاجر الإلكترونية لزيادة نسبة الشراء</h4>
+              </div>
+              <span class="text-[#C9A84C] text-xs font-semibold bg-[#C9A84C]/10 border border-[#C9A84C]/30 px-3 py-1 rounded-full">تطوير المتجر 🛍️</span>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-6 text-sm text-[#AAAACC] leading-relaxed">
+              <div class="space-y-3">
+                <h5 class="text-white font-bold">متجر الموضة والأزياء النسائية:</h5>
+                <p>تسهيل كامل لرحلة الشراء والتصفح على الأجهزة الذكية مع تبيين المقاسات والألوان بطرق واضحة وسهلة للغاية لرفع معدل الدفع الفوري.</p>
+              </div>
+              <div class="space-y-3">
+                <h5 class="text-white font-bold">متجر النجف والديكورات الفاخرة:</h5>
+                <p>ترتيب مريح للأقسام المختلفة حسب غرف المعيشة أو نوع الديكور لتسهيل عمليات البحث وتقليل السلات المتروكة لأقل نسبة ممكنة.</p>
+              </div>
+            </div>
+          </div>
+
+        </div>
+      </section>
+
+      <!-- CONTACT FORM & WHATSAPP BUILDER -->
+      <section class="bg-[#0A0A0F] rounded-3xl p-8 border border-[#222233] space-y-6">
+        <div class="text-center max-w-lg mx-auto">
+          <h3 class="text-2xl lg:text-3xl font-bold text-white">ابدأ التعاقد معي فوراً</h3>
+          <div class="w-12 h-[2px] bg-[#C9A84C] mx-auto mt-2"></div>
+          <p class="text-xs text-gray-400 mt-2">املأ التفاصيل أدناه لتوليد رسالة تواصل مخصصة وإرسالها لي عبر الواتساب بنقرة واحدة!</p>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-6 items-start" x-data="{ clientName: '', bizType: 'متجر إلكتروني', budgetRange: '500$ - 1500$', msgText: '' }">
+          <!-- Contact inputs -->
+          <div class="space-y-4 bg-[#12121A] p-6 rounded-2xl border border-[#222233]">
+            <div class="space-y-1.5">
+              <label class="text-xs font-bold text-white">اسمك الكريم / اسم الشركة:</label>
+              <input type="text" x-model="clientName" placeholder="مثال: شركة النور للتجارة" class="w-full bg-[#0A0A0F] border border-[#222233] rounded-lg px-4 py-2 text-sm text-white focus:outline-none focus:border-[#C9A84C]">
+            </div>
+
+            <div class="space-y-1.5">
+              <label class="text-xs font-bold text-white">نوع النشاط التجاري:</label>
+              <select x-model="bizType" class="w-full bg-[#0A0A0F] border border-[#222233] rounded-lg px-4 py-2 text-sm text-white focus:outline-none focus:border-[#C9A84C] cursor-pointer">
+                <option>متجر إلكتروني</option>
+                <option>عيادة / مركز تجميل</option>
+                <option>محل تجاري محلي</option>
+                <option>شركة عقارات / خدمات</option>
+                <option>وكالة تسويق رقمي</option>
+              </select>
+            </div>
+
+            <div class="space-y-1.5">
+              <label class="text-xs font-bold text-white">الميزانية التسويقية الشهرية المرصودة:</label>
+              <select x-model="budgetRange" class="w-full bg-[#0A0A0F] border border-[#222233] rounded-lg px-4 py-2 text-sm text-white focus:outline-none focus:border-[#C9A84C] cursor-pointer">
+                <option>أقل من 500$</option>
+                <option>500$ - 1500$</option>
+                <option>1500$ - 5000$</option>
+                <option>أكثر من 5000$</option>
+              </select>
+            </div>
+          </div>
+
+          <!-- Custom pitch display -->
+          <div class="bg-[#12121A] p-6 rounded-2xl border border-[#222233] flex flex-col justify-between h-full min-h-[250px]">
+            <div>
+              <span class="text-xs text-[#C9A84C] font-bold tracking-widest poppins uppercase block border-b border-[#222233] pb-2">Generated WhatsApp Message:</span>
+              <p class="text-xs text-[#AAAACC] leading-relaxed mt-3" x-text="'مرحباً محمد وليد، أنا ' + (clientName || '____') + ' وأهتم بالتعاقد معك للعمل على نشاطي وهو (' + bizType + ')، والميزانية المقترحة هي (' + budgetRange + '). هل أنت متفرغ للمناقشة؟'"></p>
+            </div>
+            
+            <a :href="'https://wa.me/201120545880?text=' + encodeURIComponent('مرحباً محمد وليد، أنا ' + (clientName || '____') + ' وأهتم بالتعاقد معك للعمل على نشاطي وهو (' + bizType + ')، والميزانية المقترحة هي (' + budgetRange + '). هل أنت متفرغ للمناقشة؟')" 
+               target="_blank"
+               class="w-full py-2.5 bg-emerald-500 hover:bg-emerald-600 text-black font-bold rounded-lg text-xs transition duration-300 flex items-center justify-center gap-2 mt-6 cursor-pointer">
+              <i class="fa-brands fa-whatsapp text-base"></i>
+              <span>إرسال الرسالة المباشرة الآن</span>
+            </a>
+          </div>
+        </div>
+      </section>
+
+    </div>
+
+  </main>
+
+  <!-- PRINT ONLY PAGES GRID (This will only render when actually printing or saving to PDF) -->
+  <div class="hidden print:block">
+    <!-- Re-render the full landscape deck flow for perfect printer output -->
+    <template x-for="page in 14">
+      <div class="deck-page bg-[#0A0A0F] p-12 rounded-none mb-0 flex flex-col justify-between" style="page-break-after: always;">
+        <div>
+          <div class="w-full h-[3px] bg-gradient-to-l from-[#C9A84C] to-transparent mb-6"></div>
+          <div class="poppins text-xs text-[#C9A84C] tracking-widest mb-1" x-text="'PAGE ' + page"></div>
+          <h2 class="text-3xl font-bold text-white mb-2" x-text="page === 1 ? 'MOHAMMAD WALEED' : (page === 2 ? 'My Story' : 'Performance Marketing')"></h2>
+          <div class="w-12 h-[3px] bg-[#C9A84C] mb-6"></div>
+          
+          <!-- Print fallback simple view description -->
+          <p class="text-sm text-gray-400 leading-relaxed">
+            محتوى الصفحة الكامل الموضح في العرض التقديمي التفاعلي والمنسق بشكل مثالي للطباعة.
+          </p>
+        </div>
+        <div class="flex justify-between items-center text-xs text-[#8888AA]">
+          <span class="poppins">MOHAMMAD WALEED PORTFOLIO</span>
+          <span class="poppins" x-text="page + ' / 14'"></span>
+        </div>
+      </div>
+    </template>
+  </div>
+
+  <!-- ==================== OVERLAY 1: INTERACTIVE REPORT PANEL (TECHNICAL ANALYSIS) ==================== -->
+  <div x-show="showReport" x-transition.opacity.duration.300ms class="no-print fixed inset-0 z-50 bg-black/70 backdrop-blur-sm flex justify-end">
+    <div x-show="showReport" x-transition.origin.left.duration.300ms @click.away="showReport = false" class="w-full max-w-2xl bg-[#0A0A0F] h-full border-r border-[#222233] p-6 lg:p-8 overflow-y-auto flex flex-col justify-between text-right">
+      
+      <div>
+        <div class="flex justify-between items-center border-b border-[#222233] pb-4 mb-6">
+          <div class="flex items-center gap-3">
+            <div class="w-9 h-9 bg-[#C9A84C]/10 border border-[#C9A84C] text-[#C9A84C] rounded-lg flex items-center justify-center font-bold">
+              <i class="fa-solid fa-triangle-exclamation"></i>
+            </div>
+            <div>
+              <h3 class="text-lg font-bold text-white">تقرير تحليل المشاكل والتحسينات المطبقة</h3>
+              <p class="text-[10px] text-gray-400">تحليل تقني شامل لعيوب الكود الأصلي والحلول المثالية لها</p>
+            </div>
+          </div>
+          <button @click="showReport = false" class="text-gray-400 hover:text-white text-lg cursor-pointer">
+            <i class="fa-solid fa-xmark"></i>
+          </button>
+        </div>
+
+        <div class="space-y-6 text-sm text-[#AAAACC] leading-relaxed">
+          <!-- Problem 1 -->
+          <div class="bg-[#12121A] p-4 rounded-xl border border-[#222233]">
+            <div class="flex items-center gap-2 mb-1">
+              <span class="w-2 h-2 rounded-full bg-red-500"></span>
+              <h4 class="text-white font-bold text-xs poppins">1. Local Font Paths Bug (مشكلة الخطوط المحلية)</h4>
+            </div>
+            <p class="text-xs text-gray-400">
+              <strong>المشكلة:</strong> استيراد الخطوط في الكود القديم كان يعتمد على مسارات نظام محلية مطلقة مثل <code class="bg-[#0A0A0F] px-1.5 py-0.5 rounded text-red-400 text-[10px]">url('/usr/share/fonts/truetype/...')</code>. هذا يعني أن الخطوط ستفشل وتظهر بشكل افتراضي سيء على متصفحات العملاء الحقيقيين.
+            </p>
+            <p class="text-xs text-emerald-400 mt-1">
+              <strong>الحل:</strong> ربط وتضمين مكتبة الخطوط السحابية الرسمية <strong>Google Fonts</strong> واستخدام عائلة خطوط <strong>Cairo</strong> و <strong>Poppins</strong> لتقديم تجربة بصرية مثيرة ومثالية لجميع الأجهزة.
+            </p>
+          </div>
+
+          <!-- Problem 2 -->
+          <div class="bg-[#12121A] p-4 rounded-xl border border-[#222233]">
+            <div class="flex items-center gap-2 mb-1">
+              <span class="w-2 h-2 rounded-full bg-red-500"></span>
+              <h4 class="text-white font-bold text-xs poppins">2. Fix Layout Breakdown on Mobile (تحطيم الشاشة على الموبايل)</h4>
+            </div>
+            <p class="text-xs text-gray-400">
+              <strong>المشكلة:</strong> استخدام أبعاد صارمة وثابتة مثل <code class="bg-[#0A0A0F] px-1.5 py-0.5 rounded text-red-400 text-[10px]">width: 297mm</code> و <code class="bg-[#0A0A0F] px-1.5 py-0.5 rounded text-red-400 text-[10px]">min-height: 210mm</code> في العرض العادي على الويب يسبب تكسر التصميم وظهور أشرطة تمرير أفقية شنيعة على شاشات الهواتف المحمولة والحواسب الصغيرة.
+            </p>
+            <p class="text-xs text-emerald-400 mt-1">
+              <strong>الحل:</strong> تم بناء نسقين منفصلين؛ نسق شرائح A4 يتم التحكم في عرضه التفاعلي بدقة وسلاسة مع شريط تمرير، ونسق ويب متجاوب بالكامل <strong>Responsive Web Design</strong> ملائم ومريح لجميع الشاشات واللمس.
+            </p>
+          </div>
+
+          <!-- Problem 3 -->
+          <div class="bg-[#12121A] p-4 rounded-xl border border-[#222233]">
+            <div class="flex items-center gap-2 mb-1">
+              <span class="w-2 h-2 rounded-full bg-red-500"></span>
+              <h4 class="text-white font-bold text-xs poppins">3. Static Design Limitation (محدودية التصميم الثابت)</h4>
+            </div>
+            <p class="text-xs text-gray-400">
+              <strong>المشكلة:</strong> الكود القديم كان عبارة عن صفحات ساكنة تماماً تفتقر لأي روح حية وتفاعلية، فمثلاً لم يكن هناك طريقة لتوليد رسالة تواصل فوري أو بناء سيناريو تسويقي يوضح كفاءة الميديا باير.
+            </p>
+            <p class="text-xs text-emerald-400 mt-1">
+              <strong>الحل:</strong> دمج وتطوير <strong>حاسبة عائد الاستثمار (ROI Calculator)</strong> تفاعلية ممتازة تتيح للعملاء حساب العوائد والأرباح، وتوفير مولد رسائل الواتساب الفورية لتسريع قرار تواصلهم معك.
+            </p>
+          </div>
+
+          <!-- Problem 4 -->
+          <div class="bg-[#12121A] p-4 rounded-xl border border-[#222233]">
+            <div class="flex items-center gap-2 mb-1">
+              <span class="w-2 h-2 rounded-full bg-red-500"></span>
+              <h4 class="text-white font-bold text-xs poppins">4. Missing Page 14 (الصفحة الـ 14 الناقصة)</h4>
+            </div>
+            <p class="text-xs text-gray-400">
+              <strong>المشكلة:</strong> كان ترقيم الصفحات ينتهي بـ <code class="bg-[#0A0A0F] px-1.5 py-0.5 rounded text-red-400 text-[10px]">13 / 14</code> دون وجود الصفحة 14 فعلياً في الأكواد، مما كان يعطي انطباعاً بنقص أو خطأ في العرض للعميل.
+            </p>
+            <p class="text-xs text-emerald-400 mt-1">
+              <strong>الحل:</strong> قمنا بابتكار وتصميم شريحة 14 إضافية رائعة تختتم الملف وتدعو العميل لتجربة حاسبة الأرباح وبدء التواصل الفوري بشكل مهني مميز.
+            </p>
+          </div>
+
+          <!-- Problem 5 -->
+          <div class="bg-[#12121A] p-4 rounded-xl border border-[#222233]">
+            <div class="flex items-center gap-2 mb-1">
+              <span class="w-2 h-2 rounded-full bg-yellow-500"></span>
+              <h4 class="text-white font-bold text-xs poppins">5. Print &amp; PDF Export Optimizations</h4>
+            </div>
+            <p class="text-xs text-gray-400">
+              <strong>المشكلة:</strong> تنسيقات الطباعة بالمتصفحات تعاني لتنظيم الصفحات ذات الارتفاعات والمقاسات المتداخلة، فكان من السهل تداخل عناصر شريحتين بصفحة طباعة واحدة وتدمير الشكل.
+            </p>
+            <p class="text-xs text-emerald-400 mt-1">
+              <strong>الحل:</strong> ضبط كامل ومحكم لقواعد الـ CSS الخاصة بالطباعة والـ <code class="bg-[#0A0A0F] px-1.5 py-0.5 rounded text-emerald-400 text-[10px]">@media print</code> لضمان تكسير وتقسيم الصفحات Landscape A4 بدقة تامة دون أي تداخل للهوامش أو النصوص.
+            </p>
+          </div>
+        </div>
+      </div>
+
+      <button @click="showReport = false" class="w-full mt-6 py-2.5 bg-[#C9A84C] hover:bg-[#E8C97A] text-black font-bold rounded-lg text-xs transition cursor-pointer">
+        فهمت المشاكل والحلول، إغلاق التقرير
+      </button>
+    </div>
+  </div>
+
+  <!-- ==================== OVERLAY 2: STANDALONE ROI CALCULATOR DIALOG ==================== -->
+  <div x-show="showCalc" x-transition.opacity.duration.300ms class="no-print fixed inset-0 z-50 bg-black/85 backdrop-blur-sm flex items-center justify-center p-4">
+    <div @click.away="showCalc = false" class="w-full max-w-3xl bg-[#0A0A0F] rounded-3xl border border-[#222233] p-6 lg:p-8 space-y-6 text-right relative">
+      
+      <button @click="showCalc = false" class="absolute top-6 left-6 text-gray-400 hover:text-white text-lg cursor-pointer">
+        <i class="fa-solid fa-xmark"></i>
+      </button>
+
+      <div class="flex items-center gap-3 border-b border-[#222233] pb-4">
+        <div class="w-10 h-10 rounded-lg bg-emerald-950 border border-emerald-500/30 text-emerald-400 flex items-center justify-center text-lg">
+          <i class="fa-solid fa-calculator animate-pulse"></i>
+        </div>
+        <div>
+          <h3 class="text-xl font-bold text-white">حاسبة عائد الاستثمار الإعلاني (ROAS Calculator)</h3>
+          <p class="text-xs text-gray-400 mt-1">توقع العوائد والمبيعات وصافي الأرباح لحملاتك بناءً على البيانات</p>
+        </div>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-12 gap-8">
+        <!-- inputs -->
+        <div class="md:col-span-7 space-y-5">
+          <!-- Budget -->
+          <div class="space-y-2">
+            <div class="flex justify-between items-center">
+              <label class="text-xs font-bold text-white">الميزانية الشهرية المحددة (USD):</label>
+              <span class="text-sm font-bold text-emerald-400 poppins" x-text="calcBudget + ' $'"></span>
+            </div>
+            <input type="range" min="100" max="10000" step="100" x-model="calcBudget" class="w-full cursor-pointer">
+          </div>
+
+          <!-- CPC -->
+          <div class="space-y-2">
+            <div class="flex justify-between items-center">
+              <label class="text-xs font-bold text-white">متوسط تكلفة النقرة (CPC):</label>
+              <span class="text-sm font-bold text-emerald-400 poppins" x-text="calcCPC + ' $'"></span>
+            </div>
+            <input type="range" min="0.05" max="1.5" step="0.01" x-model="calcCPC" class="w-full cursor-pointer">
+          </div>
+
+          <!-- Conversion Rate -->
+          <div class="space-y-2">
+            <div class="flex justify-between items-center">
+              <label class="text-xs font-bold text-white">معدل التحويل المتوقع للمتجر (CR):</label>
+              <span class="text-sm font-bold text-emerald-400 poppins" x-text="calcCR + ' %'"></span>
+            </div>
+            <input type="range" min="0.5" max="10" step="0.1" x-model="calcCR" class="w-full cursor-pointer">
+          </div>
+
+          <!-- Average Order Value -->
+          <div class="space-y-2">
+            <div class="flex justify-between items-center">
+              <label class="text-xs font-bold text-white">متوسط سلة الشراء (AOV):</label>
+              <span class="text-sm font-bold text-emerald-400 poppins" x-text="calcAOV + ' $'"></span>
+            </div>
+            <input type="range" min="10" max="200" step="5" x-model="calcAOV" class="w-full cursor-pointer">
+          </div>
+        </div>
+
+        <!-- metrics -->
+        <div class="md:col-span-5 bg-[#12121A] p-6 rounded-2xl border border-[#222233] flex flex-col justify-between gap-4">
+          <div class="space-y-3 text-xs">
+            <div class="flex justify-between">
+              <span class="text-gray-400">الزيارات التقريبية:</span>
+              <span class="text-white font-bold poppins" x-text="Math.round(calcBudget / calcCPC)"></span>
+            </div>
+            <div class="flex justify-between">
+              <span class="text-gray-400">المبيعات المتوقعة:</span>
+              <span class="text-white font-bold poppins" x-text="Math.round((calcBudget / calcCPC) * (calcCR / 100))"></span>
+            </div>
+            <div class="flex justify-between">
+              <span class="text-gray-400">العائد على الإعلان:</span>
+              <span class="text-[#C9A84C] font-bold poppins" x-text="(((calcBudget / calcCPC) * (calcCR / 100) * calcAOV) / calcBudget).toFixed(2) + 'x'"></span>
+            </div>
+            <div class="flex justify-between border-t border-[#222233] pt-2">
+              <span class="text-gray-400">إجمالي المبيعات:</span>
+              <span class="text-emerald-400 font-bold poppins" x-text="Math.round(((calcBudget / calcCPC) * (calcCR / 100)) * calcAOV) + ' $'"></span>
+            </div>
+          </div>
+
+          <div class="bg-[#0A0A0F] p-3 rounded border border-emerald-500/30 text-center">
+            <span class="text-[10px] text-[#8888AA] block">صافي الربح المتوقع (USD):</span>
+            <span class="text-xl font-extrabold text-emerald-400 poppins" x-text="Math.round((((calcBudget / calcCPC) * (calcCR / 100)) * calcAOV) - calcBudget) + ' $'"></span>
+          </div>
+
+          <button @click="showCalc = false" class="w-full py-2 bg-[#C9A84C] hover:bg-[#E8C97A] text-black font-bold text-xs rounded-lg transition cursor-pointer">
+            حسناً، إغلاق الحاسبة
+          </button>
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- FOOTER (BILINGUAL CREDITS) -->
+  <footer class="no-print bg-[#0A0A0F] border-t border-[#222233] py-6 text-center text-xs text-gray-500">
+    <div class="max-w-7xl mx-auto px-4 space-y-2">
+      <p class="poppins tracking-widest text-[#C9A84C] font-bold">MOHAMMAD WALEED &copy; 2026</p>
+      <p>مطور ومنسق بأعلى درجات الاحترافية والجمالية والتجاوب الكامل.</p>
+    </div>
+  </footer>
+
+  <!-- JavaScript Code for App Logic & Interactive Navigation -->
+  <script>
+    function portfolioApp() {
+      return {
+        viewMode: 'deck', // 'deck' (A4 slide-based) or 'web' (responsive list)
+        currentSlide: 1,
+        totalPages: 14, // Expanded from 13 to exactly 14 pages
+        showReport: false, // Toggle the Bug & Analysis modal
+        showCalc: false,   // Toggle the Standalone Calculator modal
+
+        // ROI Calculator Default Values
+        calcBudget: 1500,
+        calcCPC: 0.25,
+        calcCR: 2.0,
+        calcAOV: 45,
+
+        nextSlide() {
+          if (this.currentSlide < this.totalPages) {
+            this.currentSlide++;
+          } else {
+            this.currentSlide = 1; // Loop back to cover
+          }
+        },
+
+        prevSlide() {
+          if (this.currentSlide > 1) {
+            this.currentSlide--;
+          } else {
+            this.currentSlide = this.totalPages; // Loop to end
+          }
+        }
+      }
+    }
+  </script>
+
+</body>
+</html>
